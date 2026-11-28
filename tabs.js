@@ -43,8 +43,13 @@ document.addEventListener('DOMContentLoaded', function () {
 		list.setAttribute('role', 'tablist');
 		list.setAttribute('aria-label', label);
 
+		// Eigener Rahmen für den Hintergrund, damit der Fade-Out (Maske auf der Liste) ihn nicht ausblendet
+		var bar = document.createElement('div');
+		bar.className = 'tabs__bar';
+
 		panels[0].parentNode.insertBefore(wrapper, panels[0]);
-		wrapper.appendChild(list);
+		bar.appendChild(list);
+		wrapper.appendChild(bar);
 
 		var tabs = panels.map(function (panel, index) {
 			var heading = panel.querySelector('h2, h3, h4');
@@ -112,8 +117,19 @@ document.addEventListener('DOMContentLoaded', function () {
 			tabs[index].focus();
 		});
 
+		// Fade-Out an der Seite, in die noch gescrollt werden kann
+		function updateFade() {
+			var max = list.scrollWidth - list.clientWidth;
+			list.classList.toggle('is-fade-start', list.scrollLeft > 1);
+			list.classList.toggle('is-fade-end', list.scrollLeft < max - 1);
+		}
+
+		list.addEventListener('scroll', updateFade, { passive: true });
+		window.addEventListener('resize', updateFade);
+
 		// Beim Laden ohne Scrollen: erster Tab aktiv
 		select(0);
+		updateFade();
 	}
 
 	// Anker eines Tabs (z. B. "#igel", Unterpunkte von "Tiere" im Menü):
