@@ -325,6 +325,11 @@
 }
 
 .tabs__tab {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative; /* Bezugspunkt für den ausgeblendeten Namen (Smartphone) */
+	gap: 0.5rem;
 	padding: 0.75rem 1rem;
 	border: 0;
 	border-radius: 0.75rem;
@@ -337,6 +342,44 @@
 	text-align: center; /* längere Texte brechen um, statt den Tab zu verbreitern */
 	cursor: pointer;
 	transition: background-color 0.15s, color 0.15s;
+}
+
+/* Icon vor dem Tab-Namen (Feld "Tab-Icon" der Tierart, tabs.js). Als Maske
+   eingefärbt, damit es wie der Text die Farbe wechselt (grün, im aktiven Tab weiß);
+   sichtbar ist also nur die Form (nicht transparente Pixel) des Icons. */
+.tabs__icon {
+	--icon-size: 1.75em;
+	flex: none;
+	width: var(--icon-size);
+	height: var(--icon-size);
+	background: currentColor;
+	-webkit-mask: var(--tab-icon) no-repeat center / contain;
+	mask: var(--tab-icon) no-repeat center / contain;
+}
+
+/* Smartphone: Tabs mit Icon zeigen nur das (größere) Icon, der Name ist nur für
+   Screenreader da. Die Tabs dürfen dafür schmaler sein. */
+@media (max-width: 767px) {
+	.tabs__list:has(.tabs__icon) {
+		grid-auto-columns: minmax(4.5rem, 1fr);
+	}
+
+	.tabs__tab:has(.tabs__icon) {
+		padding: 0.5rem;
+	}
+
+	.tabs__tab:has(.tabs__icon) .tabs__icon {
+		--icon-size: 2.25em;
+	}
+
+	.tabs__tab:has(.tabs__icon) .tabs__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 }
 
 .tabs__tab:hover {

@@ -186,8 +186,12 @@ function wildtierhilfe_render_tierarten()
 		$text = wildtierhilfe_tierart_vorschau_text($tierart);
 		$link = get_permalink($tierart);
 
+		// Ohne eigenes Icon (Feld "Tab-Icon") ein Platzhalter – auf dem Smartphone zeigen die Tabs nur Icons
+		$icon = wildtierhilfe_tierart_icon($tierart)
+			?: get_theme_file_uri('assets/icons/Placeholder.svg');
+
 		$html .= sprintf(
-			'<div class="wp-block-media-text is-stacked-on-mobile is-style-tierart tierart-vorschau" id="%1$s" data-tab-label="%2$s">'
+			'<div class="wp-block-media-text is-stacked-on-mobile is-style-tierart tierart-vorschau" id="%1$s" data-tab-label="%2$s"%9$s>'
 				. '<figure class="wp-block-media-text__media">%3$s</figure>'
 				. '<div class="wp-block-media-text__content">'
 				. '<h3 class="wp-block-heading">%4$s</h3>'
@@ -201,12 +205,43 @@ function wildtierhilfe_render_tierarten()
 			esc_html($text),
 			esc_url($link),
 			esc_html__('Weiterlesen …', 'wildtierhilfe'),
-			esc_attr(sprintf(__('Weiter lesen: %s', 'wildtierhilfe'), get_the_title($tierart)))
+			esc_attr(sprintf(__('Weiter lesen: %s', 'wildtierhilfe'), get_the_title($tierart))),
+			$icon ? ' data-tab-icon="' . esc_url($icon) . '"' : ''
 		);
 	}
 
 	return $html;
 }
+
+/**
+ * Icon für den Tab einer Tierart (tabs.js zeigt es vor dem Namen): Feld
+ * "Tab-Icon" aus der Mediathek, sonst null.
+ */
+function wildtierhilfe_tierart_icon($tierart)
+{
+	$id = (int) get_post_meta(get_post($tierart)->ID, 'tab_icon', true);
+	return $id ? (wp_get_attachment_url($id) ?: null) : null;
+}
+
+/**
+ * SVG-Upload in die Mediathek (für die Tab-Icons), nur für Nutzer, die ohnehin
+ * beliebiges HTML einfügen dürfen (Administratoren) – SVGs können Skripte enthalten.
+ */
+add_filter('upload_mimes', function ($mimes) {
+	if (current_user_can('unfiltered_html')) {
+		$mimes['svg'] = 'image/svg+xml';
+	}
+	return $mimes;
+});
+
+// WordPress erkennt den Dateityp von SVGs nicht immer selbst
+add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename) {
+	if (current_user_can('unfiltered_html') && strtolower(pathinfo($filename, PATHINFO_EXTENSION)) === 'svg') {
+		$data['ext']  = 'svg';
+		$data['type'] = 'image/svg+xml';
+	}
+	return $data;
+}, 10, 3);
 
 /**
  * Block "Beitrags-Übersicht" (Editor: Block einfügen → "Beitrags-Übersicht"):
@@ -325,6 +360,17 @@ add_action('acf/init', function () {
 				'type'         => 'text',
 				'instructions' => __('Kurzer Text für den Tab. Leer: Titel der Tierart.', 'wildtierhilfe'),
 			],
+			[
+				'key'           => 'field_wildtierhilfe_tab_icon',
+				'label'         => __('Tab-Icon', 'wildtierhilfe'),
+				'name'          => 'tab_icon',
+				'type'          => 'image',
+				'instructions'  => __('Icon vor dem Namen im Tab, auf dem Smartphone steht nur das Icon. SVG oder PNG mit transparentem Hintergrund, das Tier möglichst randfüllend; wird in der Textfarbe eingefärbt. Leer: Pfoten-Platzhalter.', 'wildtierhilfe'),
+				'return_format' => 'id',
+				'preview_size'  => 'thumbnail',
+				'library'       => 'all',
+				'mime_types'    => 'svg,png',
+			],
 		],
 		'location' => [
 			[
@@ -383,7 +429,10 @@ function wildtierhilfe_weitere_beitraege($post = null)
 {
 	$ids = function_exists('get_field') ? get_field('weitere_beitraege', $post) : [];
 
-	$beitraege = array_values(array_filter(array_map('get_post', (array) $ids), function ($beitrag) {
+	// Leere Werte aussortieren: get_post('') liefert sonst die aktuelle Seite selbst
+	$ids = array_filter(array_map('intval', (array) $ids));
+
+	$beitraege = array_values(array_filter(array_map('get_post', $ids), function ($beitrag) {
 		return $beitrag && get_post_status($beitrag) === 'publish';
 	}));
 

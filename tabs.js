@@ -34,6 +34,67 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
+	// SVG-Icons haben oft viel leere Fläche um die Zeichnung, dann wirken sie
+	// unterschiedlich groß. Das SVG wird daher auf die Zeichnung zugeschnitten
+	// (viewBox = Umriss inkl. Strichstärke) und als data-URL verwendet.
+	// PNGs und alles, was schiefgeht, bleiben unverändert.
+	function cropIcon(url) {
+		if (!/\.svg($|\?)/i.test(url) || !window.fetch || !window.DOMParser) {
+			return Promise.resolve(url);
+		}
+
+		return fetch(url)
+			.then(function (response) {
+				return response.ok ? response.text() : Promise.reject();
+			})
+			.then(function (text) {
+				var svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+				if (!svg || svg.nodeName.toLowerCase() !== 'svg') {
+					return url;
+				}
+
+				// Nur zum Messen ins Dokument – Skripte und Event-Attribute vorher entfernen
+				svg.querySelectorAll('script, foreignObject').forEach(function (el) {
+					el.remove();
+				});
+				[svg].concat(Array.from(svg.querySelectorAll('*'))).forEach(function (el) {
+					Array.from(el.attributes).forEach(function (attr) {
+						if (/^on/i.test(attr.name)) {
+							el.removeAttribute(attr.name);
+						}
+					});
+				});
+
+				var holder = document.createElement('div');
+				holder.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';
+				holder.appendChild(document.importNode(svg, true));
+				document.body.appendChild(holder);
+
+				var measured = holder.firstChild;
+				var box = measured.getBBox();
+				var stroke = 0;
+				measured.querySelectorAll('*').forEach(function (el) {
+					stroke = Math.max(stroke, parseFloat(el.getAttribute('stroke-width')) || 0);
+				});
+				holder.remove();
+
+				if (!box.width || !box.height) {
+					return url;
+				}
+
+				var pad = stroke / 2;
+				var viewBox = [box.x - pad, box.y - pad, box.width + 2 * pad, box.height + 2 * pad];
+				svg.setAttribute('viewBox', viewBox.join(' '));
+				svg.setAttribute('width', viewBox[2]);
+				svg.setAttribute('height', viewBox[3]);
+
+				return 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+			})
+			.catch(function () {
+				return url;
+			});
+	}
+
 	function buildTabs(panels, prefix, label) {
 		var wrapper = document.createElement('div');
 		wrapper.className = 'tabs';
@@ -60,8 +121,26 @@ document.addEventListener('DOMContentLoaded', function () {
 			tab.id = prefix + '-tab-' + (index + 1);
 			tab.setAttribute('role', 'tab');
 			// Beschriftung aus dem Editor, sonst die Überschrift des Blocks
-			tab.textContent = panel.dataset.tabLabel
+			var text = document.createElement('span');
+			text.className = 'tabs__label';
+			text.textContent = panel.dataset.tabLabel
 				|| (heading ? heading.textContent.trim() : 'Tab ' + (index + 1));
+			tab.appendChild(text);
+
+			// Icon vor dem Namen, falls es für die Tierart eines gibt (functions.php).
+			// Auf dem Smartphone steht dann nur das Icon da, der Name bleibt für
+			// Screenreader erhalten und erscheint als Tooltip.
+			if (panel.dataset.tabIcon) {
+				tab.title = text.textContent;
+				var icon = document.createElement('span');
+				icon.className = 'tabs__icon';
+				icon.setAttribute('aria-hidden', 'true');
+				icon.style.setProperty('--tab-icon', 'url("' + panel.dataset.tabIcon + '")');
+				cropIcon(panel.dataset.tabIcon).then(function (url) {
+					icon.style.setProperty('--tab-icon', 'url("' + url + '")');
+				});
+				tab.prepend(icon);
+			}
 
 			panel.id = panel.id || prefix + '-panel-' + (index + 1);
 			tab.setAttribute('aria-controls', panel.id);
