@@ -124,11 +124,35 @@ document.addEventListener('DOMContentLoaded', function () {
 			list.classList.toggle('is-fade-end', list.scrollLeft < max - 1);
 		}
 
+		// Passen nicht alle Tabs hinein, die Tabs so verbreitern, dass der letzte
+		// sichtbare Tab etwa zur Hälfte angeschnitten ist. Sonst kann die Leiste
+		// genau zwischen zwei Tabs enden und man sieht nicht, dass sie scrollt.
+		function layout() {
+			list.style.gridAutoColumns = '';
+
+			if (list.scrollWidth <= list.clientWidth) {
+				return;
+			}
+
+			var style = getComputedStyle(list);
+			var gap = parseFloat(style.columnGap) || 0;
+			var available = list.clientWidth - parseFloat(style.paddingLeft);
+			var minWidth = tabs[0].offsetWidth; // beim Überlaufen = Mindestbreite aus dem CSS
+			var visible = available / (minWidth + gap);
+			var target = Math.max(1.3, Math.floor(visible - 0.5) + 0.5);
+
+			list.style.gridAutoColumns = (available / target - gap) + 'px';
+		}
+
 		list.addEventListener('scroll', updateFade, { passive: true });
-		window.addEventListener('resize', updateFade);
+		window.addEventListener('resize', function () {
+			layout();
+			updateFade();
+		});
 
 		// Beim Laden ohne Scrollen: erster Tab aktiv
 		select(0);
+		layout();
 		updateFade();
 	}
 
