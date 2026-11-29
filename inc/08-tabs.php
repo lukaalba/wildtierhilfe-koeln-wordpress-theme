@@ -89,7 +89,8 @@ function wildtierhilfe_post_tabs($post)
  * Anker als id ausgeben, tabs.js liest beides aus. Über den Anker (z. B. "#igel")
  * öffnet sich der Tab.
  */
-$wildtierhilfe_tab_attributes = function ($content, $block) {
+function wildtierhilfe_tab_attributes($content, $block)
+{
 	if (!wildtierhilfe_is_tab($block)) {
 		return $content;
 	}
@@ -105,6 +106,6 @@ $wildtierhilfe_tab_attributes = function ($content, $block) {
 		}
 	}
 	return $tags->get_updated_html();
-};
-add_filter('render_block_core/media-text', $wildtierhilfe_tab_attributes, 10, 2);
-add_filter('render_block_core/group', $wildtierhilfe_tab_attributes, 10, 2);
+}
+add_filter('render_block_core/media-text', 'wildtierhilfe_tab_attributes', 10, 2);
+add_filter('render_block_core/group', 'wildtierhilfe_tab_attributes', 10, 2);

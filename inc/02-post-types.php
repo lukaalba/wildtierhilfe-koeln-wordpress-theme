@@ -12,7 +12,8 @@ if (!defined('ABSPATH')) {
  * Jeder Eintrag ist ein Bild (Beitragsbild); die Reihenfolge kommt aus dem Feld
  * "Reihenfolge". Nur im Backend sichtbar, keine eigenen Seiten im Frontend.
  */
-add_action('init', function () {
+function wildtierhilfe_register_slide()
+{
 	register_post_type('slide', [
 		'labels' => [
 			'name'                  => __('Slider', 'wildtierhilfe'),
@@ -33,7 +34,8 @@ add_action('init', function () {
 		'menu_icon'     => 'dashicons-images-alt2',
 		'supports'      => ['title', 'thumbnail', 'page-attributes'],
 	]);
-});
+}
+add_action('init', 'wildtierhilfe_register_slide');
 
 /**
  * Beitragstyp "Abschnitt": die Abschnitte der Startseite (Mission, Tiere,
@@ -43,7 +45,8 @@ add_action('init', function () {
  * zum Abschnitt auf der Startseite weiter, nur die Vorschau aus dem Editor
  * bleibt erreichbar.
  */
-add_action('init', function () {
+function wildtierhilfe_register_abschnitt()
+{
 	register_post_type('abschnitt', [
 		'labels' => [
 			'name'               => __('Startseiten-Abschnitte', 'wildtierhilfe'),
@@ -70,7 +73,8 @@ add_action('init', function () {
 		'rewrite'             => ['slug' => 'abschnitt', 'with_front' => false],
 		'supports'            => ['title', 'editor', 'page-attributes', 'revisions'],
 	]);
-});
+}
+add_action('init', 'wildtierhilfe_register_abschnitt');
 
 /**
  * Beitragstyp "Tierart": eine eigene Seite je Tierart (z. B. "/tiere/igel/").
@@ -78,7 +82,8 @@ add_action('init', function () {
  * Auf der Startseite zeigt der Block "Tierarten-Vorschau" alle Tierarten als
  * Tabs (Bild, Anfang des Textes, "Weiterlesen …"), sortiert nach "Reihenfolge".
  */
-add_action('init', function () {
+function wildtierhilfe_register_tierart()
+{
 	register_post_type('tierart', [
 		'labels' => [
 			'name'                  => __('Tierarten', 'wildtierhilfe'),
@@ -106,29 +111,36 @@ add_action('init', function () {
 		'rewrite'       => ['slug' => 'tiere', 'with_front' => false],
 		'supports'      => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'revisions'],
 	]);
-});
+}
+add_action('init', 'wildtierhilfe_register_tierart');
 
 /**
  * Backend-Liste "Startseiten-Abschnitte": sortiert nach "Reihenfolge"
  * (kleinere Zahl = weiter oben), solange man nicht selbst auf eine Spalte zum
  * Sortieren klickt.
  */
-add_action('pre_get_posts', function ($query) {
+function wildtierhilfe_abschnitte_admin_sortierung($query)
+{
 	if (is_admin() && $query->is_main_query() && $GLOBALS['pagenow'] === 'edit.php' && $query->get('post_type') === 'abschnitt' && empty($_GET['orderby'])) {
 		$query->set('orderby', ['menu_order' => 'ASC', 'date' => 'ASC']);
 	}
-});
+}
+add_action('pre_get_posts', 'wildtierhilfe_abschnitte_admin_sortierung');
 
 /**
  * Backend-Liste "Startseiten-Abschnitte": Spalte "Reihenfolge".
  */
-add_filter('manage_abschnitt_posts_columns', function ($columns) {
+function wildtierhilfe_abschnitte_admin_spalten($columns)
+{
 	$columns['menu_order'] = __('Reihenfolge', 'wildtierhilfe');
 	return $columns;
-});
+}
+add_filter('manage_abschnitt_posts_columns', 'wildtierhilfe_abschnitte_admin_spalten');
 
-add_action('manage_abschnitt_posts_custom_column', function ($column, $post_id) {
+function wildtierhilfe_abschnitte_admin_spalte_inhalt($column, $post_id)
+{
 	if ($column === 'menu_order') {
 		echo (int) get_post_field('menu_order', $post_id);
 	}
-}, 10, 2);
+}
+add_action('manage_abschnitt_posts_custom_column', 'wildtierhilfe_abschnitte_admin_spalte_inhalt', 10, 2);

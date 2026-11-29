@@ -12,7 +12,8 @@ if (!defined('ABSPATH')) {
  * "Karte" (Gruppe) mit passenden Vorlagen
  * (Editor: Block einfügen → Vorlagen). CSS: blocks.css
  */
-add_action('init', function () {
+function wildtierhilfe_register_block_styles()
+{
 	wp_register_style(
 		'wildtierhilfe-blocks',
 		get_theme_file_uri('blocks.css'),
@@ -266,7 +267,8 @@ add_action('init', function () {
 ) . '</div>
 <!-- /wp:group -->',
 	]);
-});
+}
+add_action('init', 'wildtierhilfe_register_block_styles');
 
 /**
  * CSS-Klassen eines Inhalts-Abschnitts (index.php, page.php) aus den ACF-Feldern
@@ -289,7 +291,8 @@ function wildtierhilfe_entry_classes()
  * Hintergrundfarbe ("Automatisch" = abwechselnd weiß/mint) und
  * Inhaltsbreite (Lesebreite 56rem oder volle Breite).
  */
-add_action('acf/init', function () {
+function wildtierhilfe_darstellung_acf_felder()
+{
 	acf_add_local_field_group([
 		'key'      => 'group_wildtierhilfe_beitrag',
 		'title'    => __('Darstellung', 'wildtierhilfe'),
@@ -332,4 +335,5 @@ add_action('acf/init', function () {
 		],
 		'position' => 'side',
 	]);
-});
+}
+add_action('acf/init', 'wildtierhilfe_darstellung_acf_felder');

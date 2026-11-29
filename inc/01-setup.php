@@ -10,7 +10,8 @@ if (!defined('ABSPATH')) {
 /**
  * Theme-Unterstützung und Menüpositionen.
  */
-add_action('after_setup_theme', function () {
+function wildtierhilfe_setup()
+{
 	add_theme_support('title-tag');
 	add_theme_support('post-thumbnails');
 	add_theme_support('custom-logo', [
@@ -36,7 +37,8 @@ add_action('after_setup_theme', function () {
 		'primary' => __('Hauptmenü (Header)', 'wildtierhilfe'),
 		'footer'  => __('Footer (z. B. Impressum, Datenschutz)', 'wildtierhilfe'),
 	]);
-});
+}
+add_action('after_setup_theme', 'wildtierhilfe_setup');
 
 /**
  * WordPress-Emoji-Skript abschalten: Es speichert ein Testergebnis im
@@ -66,15 +68,18 @@ function wildtierhilfe_asset_version($relative_path)
  * bearbeitbar machen. Ohne diese Einstellung sperrt WordPress sie auf
  * "nur Inhalt" – dann fehlen u. a. Ausrichtung, Farben und Stile.
  */
-add_filter('block_editor_settings_all', function ($settings) {
+function wildtierhilfe_editor_settings($settings)
+{
 	$settings['disableContentOnlyForUnsyncedPatterns'] = true;
 	return $settings;
-});
+}
+add_filter('block_editor_settings_all', 'wildtierhilfe_editor_settings');
 
 /**
  * Block-Editor: Schalter "Volle Breite" für Karten.
  */
-add_action('enqueue_block_editor_assets', function () {
+function wildtierhilfe_enqueue_editor_assets()
+{
 	wp_enqueue_script(
 		'wildtierhilfe-editor',
 		get_theme_file_uri('editor.js'),
@@ -82,12 +87,14 @@ add_action('enqueue_block_editor_assets', function () {
 		wildtierhilfe_asset_version('editor.js'),
 		true
 	);
-});
+}
+add_action('enqueue_block_editor_assets', 'wildtierhilfe_enqueue_editor_assets');
 
 /**
  * CSS und JavaScript einbinden.
  */
-add_action('wp_enqueue_scripts', function () {
+function wildtierhilfe_enqueue_assets()
+{
 	wp_enqueue_style(
 		'wildtierhilfe-style',
 		get_stylesheet_uri(),
@@ -128,4 +135,5 @@ add_action('wp_enqueue_scripts', function () {
 			true
 		);
 	}
-});
+}
+add_action('wp_enqueue_scripts', 'wildtierhilfe_enqueue_assets');

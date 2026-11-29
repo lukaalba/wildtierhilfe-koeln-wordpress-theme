@@ -11,7 +11,8 @@ if (!defined('ABSPATH')) {
  * Hauptmenü und Footer-Menü: Ohne Beiträge verschwinden Menüpunkte, die zur
  * Ratgeber-Seite oder zum Ratgeber-Abschnitt führen (samt ihren Unterpunkten).
  */
-add_filter('wp_nav_menu_objects', function ($items) {
+function wildtierhilfe_menu_ohne_ratgeber($items)
+{
 	if (wildtierhilfe_hat_beitraege()) {
 		return $items;
 	}
@@ -32,7 +33,8 @@ add_filter('wp_nav_menu_objects', function ($items) {
 	}
 
 	return array_values($items);
-}, 5); // vor dem Ergänzen der Tab-Unterpunkte
+}
+add_filter('wp_nav_menu_objects', 'wildtierhilfe_menu_ohne_ratgeber', 5); // vor dem Ergänzen der Tab-Unterpunkte
 
 /**
  * Hauptmenü: Verweist ein Menüpunkt auf einen Abschnitt mit Tabs (z. B. "Tiere"
@@ -40,7 +42,8 @@ add_filter('wp_nav_menu_objects', function ($items) {
  * Unterpunkt. Neue Tabs erscheinen so automatisch im Menü. Hat der Menüpunkt
  * schon eigene Unterpunkte, bleibt er unverändert.
  */
-add_filter('wp_nav_menu_objects', function ($items, $args) {
+function wildtierhilfe_menu_tab_unterpunkte($items, $args)
+{
 	if (($args->theme_location ?? '') !== 'primary') {
 		return $items;
 	}
@@ -88,14 +91,16 @@ add_filter('wp_nav_menu_objects', function ($items, $args) {
 	}
 
 	return $result;
-}, 10, 2);
+}
+add_filter('wp_nav_menu_objects', 'wildtierhilfe_menu_tab_unterpunkte', 10, 2);
 
 /**
  * Anker-Links im Menü (z. B. "#mission") funktionieren auch auf Unterseiten:
  * Sie werden zu "<Startseiten-URL>/#mission". Ein reines "#" (Platzhalter für
  * Menüpunkte mit Untermenü) bleibt unverändert.
  */
-add_filter('nav_menu_link_attributes', function ($atts) {
+function wildtierhilfe_menu_anker_links($atts)
+{
 	$href = isset($atts['href']) ? $atts['href'] : '';
 
 	if ($href !== '' && $href !== '#' && strpos($href, '#') === 0) {
@@ -103,16 +108,19 @@ add_filter('nav_menu_link_attributes', function ($atts) {
 	}
 
 	return $atts;
-});
+}
+add_filter('nav_menu_link_attributes', 'wildtierhilfe_menu_anker_links');
 
 /**
  * Menüpunkte, die auf einen Abschnitt zeigen, springen zu ihm auf der
  * Startseite statt die Einzelansicht zu öffnen.
  */
-add_filter('nav_menu_link_attributes', function ($atts, $item) {
+function wildtierhilfe_menu_abschnitt_links($atts, $item)
+{
 	if ($item->type === 'post_type' && $item->object === 'abschnitt') {
 		$atts['href'] = wildtierhilfe_post_anchor_url($item->object_id);
 	}
 
 	return $atts;
-}, 10, 2);
+}
+add_filter('nav_menu_link_attributes', 'wildtierhilfe_menu_abschnitt_links', 10, 2);

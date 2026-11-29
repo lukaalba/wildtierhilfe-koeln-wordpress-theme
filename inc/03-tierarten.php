@@ -33,7 +33,8 @@ function wildtierhilfe_tierart_label($post)
  * Tierarten als Tierart-Blöcke (Bild + Text), die tabs.js zu Tabs zusammenfasst.
  * Im Editor zeigt editor.js eine Vorschau, gespeichert wird nur der Platzhalter.
  */
-add_action('init', function () {
+function wildtierhilfe_register_tierarten_block()
+{
 	register_block_type('wildtierhilfe/tierarten', [
 		'api_version'     => 3,
 		'title'           => __('Tierarten-Vorschau', 'wildtierhilfe'),
@@ -44,7 +45,8 @@ add_action('init', function () {
 		'supports'        => ['html' => false],
 		'render_callback' => 'wildtierhilfe_render_tierarten',
 	]);
-}, 11); // nach dem Registrieren von blocks.css
+}
+add_action('init', 'wildtierhilfe_register_tierarten_block', 11); // nach dem Registrieren von blocks.css
 
 function wildtierhilfe_render_tierarten()
 {
@@ -105,7 +107,8 @@ function wildtierhilfe_tierart_vorschau_text($post)
  * ACF: kurze Tab-Beschriftung für Tierarten (z. B. "Bilche" statt
  * "Bilche (Garten- und Siebenschläfer)").
  */
-add_action('acf/init', function () {
+function wildtierhilfe_tierart_acf_felder()
+{
 	acf_add_local_field_group([
 		'key'      => 'group_wildtierhilfe_tierart',
 		'title'    => __('Tab auf der Startseite', 'wildtierhilfe'),
@@ -162,7 +165,8 @@ add_action('acf/init', function () {
 		],
 		'position' => 'side',
 	]);
-});
+}
+add_action('acf/init', 'wildtierhilfe_tierart_acf_felder');
 
 /**
  * Höchstens 3 weiterführende Beiträge: Beim Speichern mit mehr erscheint ein
@@ -170,13 +174,15 @@ add_action('acf/init', function () {
  */
 const WILDTIERHILFE_MAX_WEITERE_BEITRAEGE = 3;
 
-add_filter('acf/validate_value/key=field_wildtierhilfe_weitere_beitraege', function ($valid, $value) {
+function wildtierhilfe_validate_weitere_beitraege($valid, $value)
+{
 	if ($valid === true && is_array($value) && count($value) > WILDTIERHILFE_MAX_WEITERE_BEITRAEGE) {
 		return sprintf(__('Bitte höchstens %d Beiträge auswählen.', 'wildtierhilfe'), WILDTIERHILFE_MAX_WEITERE_BEITRAEGE);
 	}
 
 	return $valid;
-}, 10, 2);
+}
+add_filter('acf/validate_value/key=field_wildtierhilfe_weitere_beitraege', 'wildtierhilfe_validate_weitere_beitraege', 10, 2);
 
 /**
  * Weiterführende Beiträge einer Tierart (Feld "Weiterführende Beiträge"),

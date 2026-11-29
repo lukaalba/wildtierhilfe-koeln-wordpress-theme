@@ -32,7 +32,8 @@ function wildtierhilfe_abschnitte()
 /**
  * Customizer: Überschrift und Text der Bilderrotation (für alle Bilder gleich).
  */
-add_action('customize_register', function ($wp_customize) {
+function wildtierhilfe_customize_register($wp_customize)
+{
 	$wp_customize->add_section('wildtierhilfe_hero', [
 		'title'    => __('Startseite: Bilderrotation', 'wildtierhilfe'),
 		'priority' => 30,
@@ -73,14 +74,16 @@ add_action('customize_register', function ($wp_customize) {
 		'section'     => 'wildtierhilfe_formulare',
 		'mime_type'   => 'application/pdf',
 	]));
-});
+}
+add_action('customize_register', 'wildtierhilfe_customize_register');
 
 /**
  * Feste Adresse für den Mitgliedsantrag: "?mitgliedsantrag" leitet zur im
  * Customizer gewählten PDF weiter. So bleibt der Link im Button gleich, auch
  * wenn die PDF ausgetauscht wird.
  */
-add_action('template_redirect', function () {
+function wildtierhilfe_mitgliedsantrag_redirect()
+{
 	if (!isset($_GET['mitgliedsantrag'])) {
 		return;
 	}
@@ -88,7 +91,8 @@ add_action('template_redirect', function () {
 	$url = wp_get_attachment_url((int) get_theme_mod('mitgliedsantrag_pdf'));
 	wp_safe_redirect($url ?: home_url('/'), 302);
 	exit;
-});
+}
+add_action('template_redirect', 'wildtierhilfe_mitgliedsantrag_redirect');
 
 function wildtierhilfe_hero_text_default()
 {
@@ -99,13 +103,15 @@ function wildtierhilfe_hero_text_default()
  * Startseite mit Bilderrotation: Klasse "has-hero" am body – das Karussell
  * beginnt dann ganz oben und der Header liegt darüber (style.css).
  */
-add_filter('body_class', function ($classes) {
+function wildtierhilfe_body_class($classes)
+{
 	if (wildtierhilfe_has_hero()) {
 		$classes[] = 'has-hero';
 	}
 
 	return $classes;
-});
+}
+add_filter('body_class', 'wildtierhilfe_body_class');
 
 /**
  * Alle Abschnitte stehen auf der Startseite, jeweils mit ihrem Slug als Anker
@@ -122,7 +128,8 @@ function wildtierhilfe_post_anchor_url($post)
  * Alte Links aus der Zeit, als die Abschnitte noch Beiträge waren
  * (z. B. ".../2025/10/23/mission/" aus Suchmaschinen), führen ebenfalls dorthin.
  */
-add_action('template_redirect', function () {
+function wildtierhilfe_abschnitt_redirect()
+{
 	if (is_singular('abschnitt') && !is_preview()) {
 		wp_safe_redirect(wildtierhilfe_post_anchor_url(get_queried_object_id()), 301);
 		exit;
@@ -144,4 +151,5 @@ add_action('template_redirect', function () {
 			exit;
 		}
 	}
-});
+}
+add_action('template_redirect', 'wildtierhilfe_abschnitt_redirect');

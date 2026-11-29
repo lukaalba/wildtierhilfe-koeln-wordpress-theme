@@ -13,7 +13,8 @@ if (!defined('ABSPATH')) {
  * Beitrag. In der Seitenleiste des Blocks werden die Beiträge ausgewählt und
  * sortiert (editor.js); ohne Auswahl erscheinen die neuesten.
  */
-add_action('init', function () {
+function wildtierhilfe_register_beitraege_block()
+{
 	register_block_type('wildtierhilfe/beitraege', [
 		'api_version'     => 3,
 		'title'           => __('Beitrags-Übersicht', 'wildtierhilfe'),
@@ -26,7 +27,8 @@ add_action('init', function () {
 		],
 		'render_callback' => 'wildtierhilfe_render_beitraege',
 	]);
-}, 11);
+}
+add_action('init', 'wildtierhilfe_register_beitraege_block', 11);
 
 function wildtierhilfe_render_beitraege($attributes)
 {
@@ -132,9 +134,11 @@ function wildtierhilfe_ist_ratgeber_abschnitt($post)
  * Ratgeber-Übersicht (Beitragsseite, home.php): alle Beiträge ohne
  * Seitenumbruch, neueste zuerst.
  */
-add_action('pre_get_posts', function ($query) {
+function wildtierhilfe_ratgeber_query($query)
+{
 	if (!is_admin() && $query->is_main_query() && $query->is_home()) {
 		$query->set('posts_per_page', -1);
 		$query->set('ignore_sticky_posts', true);
 	}
-});
+}
+add_action('pre_get_posts', 'wildtierhilfe_ratgeber_query');
