@@ -3,6 +3,7 @@
 namespace Wildtierhilfe\Tests\Unit;
 
 use Brain\Monkey\Functions;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Wildtierhilfe\Tests\TestCase;
 
 /**
@@ -10,15 +11,13 @@ use Wildtierhilfe\Tests\TestCase;
  */
 class TabsTest extends TestCase
 {
-	/**
-	 * @dataProvider tabBlocks
-	 */
+	#[DataProvider('tabBlocks')]
 	public function test_detects_tab_blocks(array $block, bool $expected): void
 	{
 		$this->assertSame($expected, wildtierhilfe_is_tab($block));
 	}
 
-	public function tabBlocks(): array
+	public static function tabBlocks(): array
 	{
 		return [
 			'animal (media & text)'          => [['blockName' => 'core/media-text', 'attrs' => ['className' => 'is-style-tierart']], true],

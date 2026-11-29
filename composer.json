@@ -5,8 +5,7 @@
     "license": "proprietary",
     "require-dev": {
         "brain/monkey": "^2.6",
-        "phpunit/phpunit": "^9.6",
-        "symfony/polyfill-php80": "^1.31"
+        "phpunit/phpunit": "^13.4"
     },
     "autoload-dev": {
         "psr-4": {
@@ -15,7 +14,7 @@
     },
     "config": {
         "platform": {
-            "php": "7.4.33"
+            "php": "8.5"
         },
         "sort-packages": true
     },

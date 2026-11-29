@@ -3,6 +3,7 @@
 namespace Wildtierhilfe\Tests\Unit;
 
 use Brain\Monkey\Functions;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Wildtierhilfe\Tests\TestCase;
 
 /**
@@ -23,15 +24,13 @@ class NavigationTest extends TestCase
 		$this->assertSame('https://example.org/#mission', $atts['href']);
 	}
 
-	/**
-	 * @dataProvider unchangedLinks
-	 */
+	#[DataProvider('unchangedLinks')]
 	public function test_other_links_are_unchanged(array $atts): void
 	{
 		$this->assertSame($atts, wildtierhilfe_menu_anker_links($atts));
 	}
 
-	public function unchangedLinks(): array
+	public static function unchangedLinks(): array
 	{
 		return [
 			'placeholder "#"' => [['href' => '#']],

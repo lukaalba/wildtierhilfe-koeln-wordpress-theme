@@ -20,8 +20,8 @@ composer test
 With MAMP (no global PHP/Composer), e.g.:
 
 ```bash
-/Applications/MAMP/bin/php/php8.3.30/bin/php /Applications/MAMP/bin/php/composer install
-/Applications/MAMP/bin/php/php8.3.30/bin/php vendor/bin/phpunit
+/Applications/MAMP/bin/php/php8.5.2/bin/php /Applications/MAMP/bin/php/composer install
+/Applications/MAMP/bin/php/php8.5.2/bin/php vendor/bin/phpunit
 ```
 
-Tests live in `tests/Unit/`, one file per `inc/` file, and extend `Wildtierhilfe\Tests\TestCase`. GitHub Actions runs them on every push to `main` and on pull requests for PHP 7.4 to 8.4 (`.github/workflows/tests.yml`).
+Tests live in `tests/Unit/`, one file per `inc/` file, and extend `Wildtierhilfe\Tests\TestCase`. GitHub Actions runs them on every push to `main` and on pull requests with PHP 8.5, the version of the production server (`.github/workflows/tests.yml`).
