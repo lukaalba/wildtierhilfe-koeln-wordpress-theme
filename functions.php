@@ -18,4 +18,4 @@ require_once __DIR__ . '/inc/06-startseite.php';
 require_once __DIR__ . '/inc/07-navigation.php';
 require_once __DIR__ . '/inc/08-tabs.php';
 require_once __DIR__ . '/inc/09-block-styles.php';
-require_once __DIR__ . '/inc/10-migrations.php';
+// require_once __DIR__ . '/inc/10-migrations.php';
