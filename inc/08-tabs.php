@@ -1,6 +1,6 @@
 <?php
 /**
- * Tabs: Tab-Blöcke erkennen, Tab-Text und Anker, Ausgabe für tabs.js.
+ * Tabs: detecting tab blocks, tab label and anchor, output for tabs.js.
  */
 
 if (!defined('ABSPATH')) {
@@ -8,8 +8,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Tab-Block erkennen: Tierart ("Medien und Text" mit Stil "Tierart") oder
- * Gruppe mit Stil "Tab".
+ * Detect a tab block: animal ("Media & Text" with style "Tierart") or group
+ * with style "Tab".
  */
 function wildtierhilfe_is_tab($block)
 {
@@ -24,10 +24,10 @@ function wildtierhilfe_is_tab($block)
 }
 
 /**
- * Tab-Text und Anker eines Tabs (Tierart oder Gruppe mit Stil "Tab"). Tab-Text:
- * "Tab-Beschriftung" aus dem Editor (editor.js), sonst die erste Überschrift.
- * Anker: "HTML-Anker" aus dem Editor, sonst aus dem Tab-Text gebildet
- * (z. B. "Eichhörnchen" → "eichhoernchen").
+ * Label and anchor of a tab (animal or group with style "Tab"). Label:
+ * "Tab-Beschriftung" from the editor (editor.js), otherwise the first heading.
+ * Anchor: "HTML anchor" from the editor, otherwise derived from the label
+ * (e.g. "Eichhörnchen" → "eichhoernchen").
  */
 function wildtierhilfe_tab($block)
 {
@@ -51,14 +51,14 @@ function wildtierhilfe_tab($block)
 }
 
 /**
- * Alle Tabs eines Beitrags (auch in verschachtelten Blöcken).
+ * All tabs of a post (including those in nested blocks).
  */
 function wildtierhilfe_post_tabs($post)
 {
 	$tabs = [];
 	$walk = function ($blocks) use (&$walk, &$tabs) {
 		foreach ($blocks as $block) {
-			// Block "Tierarten-Vorschau": je Tierart ein Tab, der Menüpunkt führt zu ihrer Seite
+			// Block "Tierarten-Vorschau": one tab per animal, the menu item leads to its page
 			if ($block['blockName'] === 'wildtierhilfe/tierarten') {
 				foreach (wildtierhilfe_tierarten() as $tierart) {
 					$tabs[] = [
@@ -85,9 +85,9 @@ function wildtierhilfe_post_tabs($post)
 }
 
 /**
- * Tabs (Tierarten und Gruppen mit Stil "Tab"): Tab-Text als data-tab-label und
- * Anker als id ausgeben, tabs.js liest beides aus. Über den Anker (z. B. "#igel")
- * öffnet sich der Tab.
+ * Tabs (animals and groups with style "Tab"): output the label as
+ * data-tab-label and the anchor as id, tabs.js reads both. The anchor
+ * (e.g. "#igel") opens the tab.
  */
 function wildtierhilfe_tab_attributes($content, $block)
 {

@@ -1,11 +1,11 @@
-// Popups: Gruppen mit Stil "Popup" und HTML-Anker (z. B. "spenden") werden zu
-// einem Fenster (<dialog>), das sich bei Klick auf einen Link zu "#spenden"
-// öffnet. Schließen: ✕, Esc oder Klick neben das Fenster.
-// Gruppen mit Stil "Bankangabe" darin bekommen einen "Kopieren"-Knopf,
-// von den ausklappbaren Abschnitten (Block "Details") ist immer nur einer offen.
-// Ohne JavaScript (und im Editor) steht der Inhalt ganz normal auf der Seite.
-// Läuft sofort (Skript am Ende der Seite), damit das Popup nicht kurz im
-// Inhalt aufblitzt und schon herausgelöst ist, bevor tabs.js die Tabs baut.
+// Popups: groups with style "Popup" and an HTML anchor (e.g. "spenden") become
+// a dialog (<dialog>) that opens when a link to "#spenden" is clicked.
+// Close: ✕, Esc or click outside the dialog.
+// Groups with style "Bankangabe" inside get a "Kopieren" (copy) button, and of
+// the collapsible sections ("Details" block) only one is open at a time.
+// Without JavaScript (and in the editor) the content just appears on the page.
+// Runs immediately (script at the end of the page), so the popup doesn't flash
+// in the content and is already taken out before tabs.js builds the tabs.
 (function () {
 	var popups = {};
 
@@ -35,15 +35,15 @@
 		dialog.appendChild(block);
 		document.body.appendChild(dialog);
 
-		// Klick auf den abgedunkelten Hintergrund schließt das Fenster
+		// Clicking the dimmed backdrop closes the dialog
 		dialog.addEventListener('click', function (event) {
 			if (event.target === dialog) {
 				dialog.close();
 			}
 		});
 
-		// Ausklappbare Abschnitte (Block "Details"): immer nur einer offen.
-		// "toggle" steigt nicht auf, daher Capture-Phase.
+		// Collapsible sections ("Details" block): only one open at a time.
+		// "toggle" doesn't bubble, hence the capture phase.
 		dialog.addEventListener('toggle', function (event) {
 			var details = event.target;
 			if (details.tagName !== 'DETAILS' || !details.open) {
@@ -75,7 +75,7 @@
 
 		button.addEventListener('click', function () {
 			var text = value.textContent.trim().replace(/\s+/g, ' ');
-			// IBAN ohne Leerzeichen kopieren, das akzeptiert jede Banking-App
+			// Copy the IBAN without spaces, every banking app accepts that
 			if (/^[A-Z]{2}\d{2}[A-Z0-9 ]+$/.test(text)) {
 				text = text.replace(/ /g, '');
 			}
@@ -90,7 +90,7 @@
 			});
 		});
 
-		// neben die Absätze, also in den inneren Container, falls vorhanden
+		// next to the paragraphs, i.e. into the inner container if there is one
 		value.parentNode.appendChild(button);
 	}
 
@@ -106,8 +106,8 @@
 		return true;
 	}
 
-	// Links auf "#spenden" öffnen das Popup statt zu springen. Capture-Phase,
-	// damit andere Klick-Handler (tabs.js, Menü) den Link nicht vorher verarbeiten.
+	// Links to "#spenden" open the popup instead of jumping. Capture phase, so
+	// other click handlers (tabs.js, menu) don't handle the link first.
 	document.addEventListener('click', function (event) {
 		var link = event.target.closest('a[href*="#"]');
 
@@ -116,8 +116,8 @@
 		}
 	}, true);
 
-	// Von einer anderen Seite kommend, z. B. Link auf "/#spenden": Popup öffnen
-	// und den Anker entfernen, damit es beim Neuladen nicht wieder aufgeht.
+	// Coming from another page, e.g. a link to "/#spenden": open the popup and
+	// remove the anchor, so it doesn't open again on reload.
 	if (open(location.hash)) {
 		history.replaceState(null, '', location.pathname + location.search);
 	}

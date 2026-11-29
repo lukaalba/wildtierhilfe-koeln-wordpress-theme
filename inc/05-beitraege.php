@@ -1,6 +1,6 @@
 <?php
 /**
- * Beiträge (Ratgeber): Block "Beitrags-Übersicht", Kurztext, Ratgeber-Übersicht.
+ * Posts (Ratgeber/guide): block "Beitrags-Übersicht", short text, guide overview.
  */
 
 if (!defined('ABSPATH')) {
@@ -8,10 +8,10 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Block "Beitrags-Übersicht" (Editor: Block einfügen → "Beitrags-Übersicht"):
- * Beiträge als Karten (Titel + Kurztext), die ganze Karte verlinkt auf den
- * Beitrag. In der Seitenleiste des Blocks werden die Beiträge ausgewählt und
- * sortiert (editor.js); ohne Auswahl erscheinen die neuesten.
+ * Block "Beitrags-Übersicht" (editor: insert block → "Beitrags-Übersicht"):
+ * posts as cards (title + short text), the whole card links to the post.
+ * The posts are selected and sorted in the block's sidebar (editor.js);
+ * without a selection the latest ones are shown.
  */
 function wildtierhilfe_register_beitraege_block()
 {
@@ -37,7 +37,7 @@ function wildtierhilfe_render_beitraege($attributes)
 	$beitraege = get_posts($ids ? [
 		'post_type'      => 'post',
 		'post__in'       => $ids,
-		'orderby'        => 'post__in', // Reihenfolge wie im Editor ausgewählt
+		'orderby'        => 'post__in', // order as selected in the editor
 		'posts_per_page' => -1,
 	] : [
 		'post_type'      => 'post',
@@ -48,10 +48,10 @@ function wildtierhilfe_render_beitraege($attributes)
 }
 
 /**
- * Beiträge als Karten (Titel + Kurztext, ganze Karte verlinkt). Genutzt vom
- * Block "Beitrags-Übersicht" und von der Ratgeber-Übersicht (home.php).
- * Hat ein Beitrag ein Beitragsbild, füllt es die Karte als Hintergrund
- * (Text dann weiß auf dunklem Verlauf, blocks.css).
+ * Posts as cards (title + short text, whole card linked). Used by the block
+ * "Beitrags-Übersicht" and by the guide overview (home.php).
+ * If a post has a featured image, it fills the card as background
+ * (text is then white on a dark gradient, blocks.css).
  */
 function wildtierhilfe_beitrags_uebersicht($beitraege, $ueberschrift = 'h3')
 {
@@ -87,8 +87,8 @@ function wildtierhilfe_beitrags_uebersicht($beitraege, $ueberschrift = 'h3')
 }
 
 /**
- * Kurztext eines Beitrags: der "Textauszug" (Seitenleiste im Editor), sonst
- * der Anfang des Textes mit höchstens $woerter Wörtern.
+ * Short text of a post: the excerpt (editor sidebar), otherwise the beginning
+ * of the text with at most $woerter words.
  */
 function wildtierhilfe_kurztext($post, $woerter)
 {
@@ -101,9 +101,9 @@ function wildtierhilfe_kurztext($post, $woerter)
 }
 
 /**
- * Gibt es veröffentlichte Beiträge (Ratgeber)? Ohne Beiträge werden der
- * Startseiten-Abschnitt mit der Beitrags-Übersicht (front-page.php) und
- * Menüpunkte zum Ratgeber ausgeblendet.
+ * Are there published posts (guide)? Without posts, the front page section
+ * with the post overview (front-page.php) and menu items to the guide are
+ * hidden.
  */
 function wildtierhilfe_hat_beitraege()
 {
@@ -122,7 +122,7 @@ function wildtierhilfe_hat_beitraege()
 }
 
 /**
- * Ist dieser Startseiten-Abschnitt der Ratgeber (enthält er den Block
+ * Is this front page section the guide (does it contain the block
  * "Beitrags-Übersicht")?
  */
 function wildtierhilfe_ist_ratgeber_abschnitt($post)
@@ -131,8 +131,8 @@ function wildtierhilfe_ist_ratgeber_abschnitt($post)
 }
 
 /**
- * Ratgeber-Übersicht (Beitragsseite, home.php): alle Beiträge ohne
- * Seitenumbruch, neueste zuerst.
+ * Guide overview (posts page, home.php): all posts without pagination,
+ * newest first.
  */
 function wildtierhilfe_ratgeber_query($query)
 {

@@ -1,7 +1,7 @@
 <?php
 /**
- * Allgemeine Vorlage (z. B. Vorschau eines Startseiten-Abschnitts aus dem Editor).
- * Die Startseite selbst: front-page.php.
+ * Generic template (e.g. preview of a front page section from the editor).
+ * The front page itself: front-page.php.
  */
 ?>
 <?php get_header(); ?>

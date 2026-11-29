@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Block-Stile für den Editor (registriert in functions.php)
-   Wird im Frontend und im Block-Editor geladen.
+   Block styles for the editor (registered in inc/09-block-styles.php)
+   Loaded on the frontend and in the block editor.
    ========================================================================== */
 
-/* Infobox: Gruppen-Block mit Stil "Infobox" */
+/* Infobox: group block with style "Infobox" */
 .wp-block-group.is-style-infobox {
 	margin-block: 2.5rem;
 	padding: 1.5rem;
@@ -38,10 +38,10 @@
 	}
 }
 
-/* Tierart: "Medien und Text"-Block mit Stil "Tierart".
-   Auf dem Smartphone Bild über dem Text, ab 768 px nebeneinander:
-   1. Tierart Bild rechts, 2. links, 3. rechts usw. – unabhängig von der
-   Einstellung "Medien rechts anzeigen" im Editor. */
+/* Tierart (animal): "Media & Text" block with style "Tierart".
+   On phones the image is above the text, from 768 px side by side:
+   1st animal image right, 2nd left, 3rd right etc. – regardless of the
+   "Show media on right" setting in the editor. */
 .wp-block-media-text.is-style-tierart {
 	grid-template-columns: 1fr;
 	gap: 2rem;
@@ -74,7 +74,7 @@
 		margin-top: 6rem;
 	}
 
-	/* ungerade: Text links, Bild rechts */
+	/* odd: text left, image right */
 	.wp-block-media-text.is-style-tierart:nth-child(odd of .is-style-tierart) > .wp-block-media-text__content {
 		grid-column: 1;
 		grid-row: 1;
@@ -85,7 +85,7 @@
 		grid-row: 1;
 	}
 
-	/* gerade: Bild links, Text rechts */
+	/* even: image left, text right */
 	.wp-block-media-text.is-style-tierart:nth-child(even of .is-style-tierart) > .wp-block-media-text__media {
 		grid-column: 1;
 		grid-row: 1;
@@ -126,8 +126,8 @@
 	}
 }
 
-/* Absatz mit Stil "Einleitung": größer und zentriert, z. B. unter der
-   Überschrift eines Abschnitts */
+/* Paragraph with style "Einleitung" (intro): larger and centered, e.g. below
+   a section heading */
 .is-style-einleitung {
 	max-width: 46rem;
 	margin-inline: auto;
@@ -140,9 +140,9 @@
 	margin-top: 3rem;
 }
 
-/* Beitrags-Übersicht (Block "Beitrags-Übersicht", functions.php): Beiträge als
-   Karten, zwei nebeneinander (Smartphone: untereinander). Die ganze Karte ist
-   ein Link; Aussehen wie die Karten (Stil "Karte"). */
+/* Post overview (block "Beitrags-Übersicht", inc/05-beitraege.php): posts as
+   cards, two side by side (phones: stacked). The whole card is a link; looks
+   like the cards (style "Karte"). */
 .beitrags-uebersicht {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -196,17 +196,17 @@
 	margin: 0;
 }
 
-/* Karte mit Beitragsbild: Bild füllt die Karte, Text unten weiß auf einem
-   dunklen Verlauf. Beim Darüberfahren zoomt das Bild leicht. */
+/* Card with featured image: the image fills the card, text at the bottom in
+   white on a dark gradient. The image zooms in slightly on hover. */
 .beitrags-karte--bild {
 	position: relative;
-	z-index: 0; /* eigene Ebene für Bild und Verlauf */
+	z-index: 0; /* own stacking context for image and gradient */
 	justify-content: flex-end;
 	min-height: 16rem;
 	overflow: hidden;
-	border: 0; /* statt Rahmen 2px mehr Innenabstand – so bleibt der Text gleich weit vom Rand */
+	border: 0; /* 2px more padding instead of the border – keeps the text at the same distance from the edge */
 	padding: calc(1.5rem + 2px);
-	background: #245b38; /* solange das Bild lädt */
+	background: #245b38; /* while the image is loading */
 	color: #fff;
 }
 
@@ -246,13 +246,13 @@
 	opacity: 0.9;
 }
 
-/* Im Editor führen die Karten nirgendwohin */
+/* In the editor the cards don't link anywhere */
 .is-root-container .beitrags-karte {
 	pointer-events: none;
 }
 
-/* Tierarten-Vorschau (Block "Tierarten-Vorschau", functions.php): Text auf
-   5 Zeilen gekürzt, darunter der Link zur Seite der Tierart */
+/* Animal preview (block "Tierarten-Vorschau", inc/03-tierarten.php): text
+   clamped to 5 lines, below it the link to the animal's page */
 .tierart-vorschau .tierart-vorschau__text {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
@@ -270,19 +270,19 @@
 	color: #245b38;
 }
 
-/* Tabs (tabs.js): Mehrere Tierart-Blöcke bzw. Gruppen mit Stil "Tab" direkt
-   hintereinander werden zu Tabs, es ist immer nur einer sichtbar. Die Tab-Leiste ist so breit wie der
-   Block darunter, alle Tabs sind gleich breit (mindestens 10rem); passen sie
-   nicht hinein, scrollt die Leiste seitlich. */
+/* Tabs (tabs.js): several consecutive animal blocks or groups with style "Tab"
+   become tabs, only one is visible at a time. The tab bar is as wide as the
+   block below it, all tabs are equally wide (at least 10rem); if they don't
+   fit, the bar scrolls horizontally. */
 .tabs__bar {
 	margin-bottom: 3rem;
 	border-radius: 1.25rem;
 	background: rgb(255 255 255 / 0.7);
-	box-shadow: inset 0 0 0 1px rgb(36 91 56 / 0.06); /* Kontur auf weißem Hintergrund */
+	box-shadow: inset 0 0 0 1px rgb(36 91 56 / 0.06); /* outline on a white background */
 }
 
-/* Weicher Rand, wo es noch weiterzuscrollen gibt (Klassen setzt tabs.js).
-   Die Maske liegt auf der Liste, nicht auf .tabs__bar – so bleibt der Hintergrund voll sichtbar. */
+/* Soft edge where there is more to scroll (classes set by tabs.js).
+   The mask is on the list, not on .tabs__bar – so the background stays fully visible. */
 @property --tabs-fade-start {
 	syntax: "<length>";
 	inherits: false;
@@ -301,7 +301,7 @@
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: minmax(10rem, 1fr);
-	position: relative; /* Bezugspunkt für das seitliche Scrollen (tabs.js) */
+	position: relative; /* reference point for horizontal scrolling (tabs.js) */
 	gap: 0.25rem;
 	padding: 0.5rem;
 	overflow-x: auto;
@@ -328,7 +328,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	position: relative; /* Bezugspunkt für den ausgeblendeten Namen (Smartphone) */
+	position: relative; /* reference point for the visually hidden name (phones) */
 	gap: 0.5rem;
 	padding: 0.75rem 1rem;
 	border: 0;
@@ -339,14 +339,14 @@
 	font-size: 1.125rem;
 	line-height: 1.5;
 	font-weight: 600;
-	text-align: center; /* längere Texte brechen um, statt den Tab zu verbreitern */
+	text-align: center; /* longer labels wrap instead of widening the tab */
 	cursor: pointer;
 	transition: background-color 0.15s, color 0.15s;
 }
 
-/* Icon vor dem Tab-Namen (Feld "Tab-Icon" der Tierart, tabs.js). Als Maske
-   eingefärbt, damit es wie der Text die Farbe wechselt (grün, im aktiven Tab weiß);
-   sichtbar ist also nur die Form (nicht transparente Pixel) des Icons. */
+/* Icon before the tab name (field "Tab-Icon" of the animal, tabs.js). Colored
+   via a mask, so it changes color like the text (green, white in the active
+   tab); only the icon's shape (non-transparent pixels) is visible. */
 .tabs__icon {
 	--icon-size: 1.75em;
 	flex: none;
@@ -357,8 +357,8 @@
 	mask: var(--tab-icon) no-repeat center / contain;
 }
 
-/* Smartphone: Tabs mit Icon zeigen nur das (größere) Icon, der Name ist nur für
-   Screenreader da. Die Tabs dürfen dafür schmaler sein. */
+/* Phones: tabs with an icon only show the (larger) icon, the name is only there
+   for screen readers. In exchange the tabs may be narrower. */
 @media (max-width: 767px) {
 	.tabs__list:has(.tabs__icon) {
 		grid-auto-columns: minmax(4.5rem, 1fr);
@@ -400,7 +400,7 @@
 	display: none;
 }
 
-/* Im Editor stehen die Tabs untereinander; die gestrichelte Linie zeigt, wo ein Tab endet */
+/* In the editor the tabs are stacked; the dashed line shows where a tab ends */
 .is-root-container .wp-block-group.is-style-tab {
 	padding: 1rem;
 	border: 2px dashed rgb(36 91 56 / 0.3);
@@ -411,12 +411,12 @@
 	margin-top: 1.5rem;
 }
 
-/* Ausgeblendete Tierarten zählen nicht als Abstand */
+/* Hidden animals don't count towards the spacing */
 .tabs > .wp-block-media-text.is-style-tierart + .wp-block-media-text.is-style-tierart {
 	margin-top: 0;
 }
 
-/* In den Tabs immer Text links, Bild rechts – sonst springt das Bild beim Wechseln */
+/* Inside tabs always text left, image right – otherwise the image jumps when switching */
 @media (min-width: 768px) {
 	.tabs > .wp-block-media-text.is-style-tierart:nth-child(n of .is-style-tierart) > .wp-block-media-text__content {
 		grid-column: 1;
@@ -427,12 +427,12 @@
 	}
 }
 
-/* Karte: Gruppe mit Stil "Karte". Die Höhe ergibt sich aus dem Inhalt.
-   Schalter im Editor (editor.js): "Volle Breite" → .is-karte-breit,
+/* Karte (card): group with style "Karte". The height follows from the content.
+   Editor toggles (editor.js): "Volle Breite" → .is-karte-breit,
    "Schatten statt Rahmen" → .is-karte-schatten.
-   Anordnung mehrerer Karten: siehe "Beitragsinhalt mit Karten" am Ende der Datei.
-   Weiß ist nur die Voreinstellung – eine im Editor gewählte Hintergrundfarbe
-   (.has-background) hat Vorrang. */
+   Layout of several cards: see "Content with cards" at the end of the file.
+   White is only the default – a background color chosen in the editor
+   (.has-background) takes precedence. */
 .is-style-karte {
 	display: flex;
 	flex-direction: column;
@@ -453,22 +453,22 @@
 	margin-top: 1.5rem;
 }
 
-/* Buttons am Ende der Karte sitzen am unteren Rand – so stehen sie bei
-   gleich hohen Karten nebeneinander auf einer Linie. */
+/* Buttons at the end of a card sit at the bottom edge – so they line up
+   when cards of equal height are side by side. */
 .is-style-karte > .wp-block-buttons:last-child {
 	margin-top: auto;
 	padding-top: 1.5rem;
 }
 
-/* Schalter "Schatten statt Rahmen" (Rahmen bleibt unsichtbar erhalten,
-   damit sich die Größe nicht ändert) */
+/* Toggle "Schatten statt Rahmen" (the border is kept but invisible, so the
+   size doesn't change) */
 .is-style-karte.is-karte-schatten {
 	border-color: transparent;
 	box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-/* Ist die Karte allein in einer Spalte (Block "Spalten"), wird sie so hoch
-   wie die Spalte daneben. */
+/* If the card is alone in a column ("Columns" block), it becomes as tall as
+   the column next to it. */
 .wp-block-column:has(> .is-style-karte:only-child) {
 	display: flex;
 	flex-direction: column;
@@ -485,7 +485,7 @@
 	color: #245b38;
 }
 
-/* Liste mit "•" ohne Einrückung */
+/* List with "•" and no indentation */
 .is-style-karte ul {
 	padding: 0;
 	list-style: none;
@@ -499,8 +499,8 @@
 	content: "• ";
 }
 
-/* Kontaktangabe: Gruppe mit Stil "Kontakt: E-Mail/Telefon/Adresse/Instagram/Facebook".
-   Icon links, erster Absatz = fette Bezeichnung, danach der Wert. */
+/* Kontaktangabe (contact detail): group with style "Kontakt: E-Mail/Telefon/Adresse/Instagram/Facebook".
+   Icon on the left, first paragraph = bold label, then the value. */
 [class*="is-style-kontakt-"] {
 	position: relative;
 	padding-left: 2.25rem;
@@ -560,7 +560,7 @@
 	margin-top: 1.25rem;
 }
 
-/* Aufruf: Gruppe mit Stil "Aufruf" */
+/* Aufruf (call to action): group with style "Aufruf" */
 .wp-block-group.is-style-aufruf {
 	margin-block: 3rem;
 	padding: 2rem 1.5rem;
@@ -595,7 +595,7 @@
 	font-weight: 700;
 }
 
-/* Buttons: in Markengrün, abgerundet */
+/* Buttons: brand green, rounded */
 .wp-block-button__link {
 	padding: 0.75rem 2rem;
 	border-radius: 9999px;
@@ -613,13 +613,13 @@
 	color: #fff;
 }
 
-/* Beitragsinhalt mit Karten: Enthält ein Beitrag Karten, wird sein Inhalt zum
-   Raster mit zwei Spalten (Smartphone: eine). Aufeinanderfolgende Karten stehen
-   paarweise nebeneinander und gleich hoch, alle anderen Blöcke nutzen die volle
-   Breite. Die Abstände kommen dann aus "gap" statt aus den Außenabständen.
-   .entry__content = Frontend (index.php), .is-root-container = Block-Editor,
-   .is-style-tab = Karten innerhalb eines Tabs (auf der Website mit innerem
-   Container .wp-block-group__inner-container, im Editor ohne). */
+/* Content with cards: if the content contains cards, it becomes a grid with
+   two columns (phones: one). Consecutive cards sit side by side in pairs with
+   equal height, all other blocks use the full width. The spacing then comes
+   from "gap" instead of the margins.
+   .entry__content = frontend (index.php), .is-root-container = block editor,
+   .is-style-tab = cards inside a tab (on the website with the inner container
+   .wp-block-group__inner-container, in the editor without). */
 :is(.entry__content, .is-root-container, .wp-block-group.is-style-tab, .is-style-tab > .wp-block-group__inner-container):has(> .is-style-karte) {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -641,19 +641,19 @@
 	grid-column: auto;
 }
 
-/* Schalter "Volle Breite" im Editor */
+/* Editor toggle "Volle Breite" (full width) */
 :is(.entry__content, .is-root-container, .wp-block-group.is-style-tab, .is-style-tab > .wp-block-group__inner-container):has(> .is-style-karte) > .is-style-karte.is-karte-breit {
 	grid-column: 1 / -1;
 }
 
-/* Hervorgehobene Boxen und der Block nach den Karten bekommen mehr Luft */
+/* Highlighted boxes and the block after the cards get more breathing room */
 :is(.entry__content, .is-root-container, .wp-block-group.is-style-tab, .is-style-tab > .wp-block-group__inner-container):has(> .is-style-karte) > :is(.is-style-infobox, .is-style-aufruf),
 :is(.entry__content, .is-root-container, .wp-block-group.is-style-tab, .is-style-tab > .wp-block-group__inner-container):has(> .is-style-karte) > .is-style-karte + :not(.is-style-karte) {
 	margin-top: 1.5rem;
 }
 
-/* Popup: Gruppe mit Stil "Popup" (popup.js macht daraus ein <dialog>).
-   Ein Bild darin (z. B. ein GiroCode) wird klein und zentriert angezeigt. */
+/* Popup: group with style "Popup" (popup.js turns it into a <dialog>).
+   An image inside (e.g. a GiroCode) is shown small and centered. */
 .popup {
 	width: min(32rem, calc(100% - 2rem));
 	max-height: calc(100dvh - 2rem);
@@ -670,7 +670,7 @@
 	background: rgb(0 0 0 / 0.5);
 }
 
-/* Seite dahinter scrollt nicht mit */
+/* The page behind doesn't scroll along */
 html:has(.popup[open]) {
 	overflow: hidden;
 }
@@ -735,7 +735,7 @@ html:has(.popup[open]) {
 }
 
 .wp-block-group.is-style-popup h2 {
-	padding-right: 2.5rem; /* Platz für ✕ */
+	padding-right: 2.5rem; /* space for ✕ */
 	font-size: 1.875rem;
 }
 
@@ -750,7 +750,7 @@ html:has(.popup[open]) {
 	margin-inline: auto;
 }
 
-/* Ausklappbare Abschnitte im Popup (Block "Details"): Rahmen, Titel mit Pfeil */
+/* Collapsible sections in the popup ("Details" block): border, title with arrow */
 .wp-block-group.is-style-popup .wp-block-details {
 	border: 1px solid rgb(36 91 56 / 0.2);
 	border-radius: 0.75rem;
@@ -824,15 +824,15 @@ html:has(.popup[open]) {
 	margin-top: 0.75rem;
 }
 
-/* Letzte Bankangabe ohne Trennlinie */
+/* Last bank detail without a divider line */
 .wp-block-group.is-style-bankangabe:last-child {
 	padding-bottom: 0;
 	border-bottom: 0;
 }
 
-/* Bankangabe: Bezeichnung über dem Wert, "Kopieren" rechts daneben.
-   Auf der Website liegen die Absätze in einem inneren Container, im Editor nicht;
-   der Container wird mit "display: contents" für das Raster übersprungen. */
+/* Bankangabe (bank detail): label above the value, "Kopieren" (copy) to the
+   right. On the website the paragraphs are inside an inner container, in the
+   editor they aren't; "display: contents" skips the container for the grid. */
 .is-style-bankangabe > .wp-block-group__inner-container {
 	display: contents;
 }
@@ -887,14 +887,14 @@ html:has(.popup[open]) {
 	color: #fff;
 }
 
-/* Website ohne JavaScript: Popup steht als Box im Inhalt */
+/* Website without JavaScript: the popup is shown as a box in the content */
 .entry__content .wp-block-group.is-style-popup {
 	border: 2px solid #245b38;
 	border-radius: 0.75rem;
 	background: #fff;
 }
 
-/* Editor: gestrichelte Box mit Hinweis, wie das Popup geöffnet wird */
+/* Editor: dashed box with a hint on how the popup is opened */
 .is-root-container .wp-block-group.is-style-popup {
 	border: 2px dashed rgb(36 91 56 / 0.3);
 	border-radius: 0.75rem;

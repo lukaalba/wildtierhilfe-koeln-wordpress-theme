@@ -1,8 +1,8 @@
 <?php
 /**
- * Ratgeber-Übersicht: alle Beiträge als Karten.
- * Titel und Einleitung kommen von der Seite, die unter Einstellungen → Lesen
- * als "Beitragsseite" eingetragen ist (Seite "Ratgeber").
+ * Guide overview: all posts as cards.
+ * Title and intro come from the page set as "Posts page" under
+ * Settings → Reading (page "Ratgeber").
  */
 
 $ratgeber = get_post((int) get_option('page_for_posts'));

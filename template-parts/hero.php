@@ -1,15 +1,15 @@
 <?php
 /**
- * Bilderrotation auf der Startseite.
- * Bilder: Backend → Slider (nur Einträge mit Bild, sortiert nach "Reihenfolge").
- * Überschrift und Text: Design → Customizer → Startseite: Bilderrotation.
+ * Carousel on the front page.
+ * Images: admin → Slider (only entries with an image, sorted by "Order").
+ * Heading and text: Appearance → Customizer → Startseite: Bilderrotation.
  */
 
 $slides = get_posts([
 	'post_type'      => 'slide',
 	'posts_per_page' => -1,
 	'orderby'        => ['menu_order' => 'ASC', 'date' => 'ASC'],
-	'meta_key'       => '_thumbnail_id', // nur Slides mit Bild
+	'meta_key'       => '_thumbnail_id', // only slides with an image
 ]);
 ?>
 <section class="hero" aria-label="<?php esc_attr_e('Bilderrotation', 'wildtierhilfe'); ?>">

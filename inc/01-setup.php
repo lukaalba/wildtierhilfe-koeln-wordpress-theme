@@ -1,6 +1,6 @@
 <?php
 /**
- * Grundeinrichtung: Theme-Unterstützung, Menüpositionen, Emoji-Skript, CSS/JS einbinden, Block-Editor.
+ * Basic setup: theme support, menu locations, emoji script, enqueueing CSS/JS, block editor.
  */
 
 if (!defined('ABSPATH')) {
@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Theme-Unterstützung und Menüpositionen.
+ * Theme support and menu locations.
  */
 function wildtierhilfe_setup()
 {
@@ -22,7 +22,7 @@ function wildtierhilfe_setup()
 	]);
 	add_theme_support('html5', ['search-form', 'gallery', 'caption', 'style', 'script']);
 
-	// Farbpalette im Block-Editor (z. B. Hintergrundfarbe von Karten)
+	// Color palette in the block editor (e.g. background color of cards)
 	add_theme_support('editor-color-palette', [
 		['name' => __('Weiß', 'wildtierhilfe'), 'slug' => 'white', 'color' => '#ffffff'],
 		['name' => __('Mint', 'wildtierhilfe'), 'slug' => 'mint', 'color' => '#e8f5e0'],
@@ -41,11 +41,11 @@ function wildtierhilfe_setup()
 add_action('after_setup_theme', 'wildtierhilfe_setup');
 
 /**
- * WordPress-Emoji-Skript abschalten: Es speichert ein Testergebnis im
- * sessionStorage des Browsers und lädt bei Bedarf Emoji-Grafiken von
- * s.w.org (WordPress.org). Moderne Browser stellen Emojis ohnehin selbst dar.
- * So setzt die Seite nichts auf dem Gerät der Besucher und lädt nichts von
- * fremden Servern (siehe auch: kein Cookie-Banner nötig).
+ * Disable the WordPress emoji script: it stores a test result in the browser's
+ * sessionStorage and loads emoji images from s.w.org (WordPress.org) when
+ * needed. Modern browsers render emojis themselves anyway. This way the site
+ * stores nothing on visitors' devices and loads nothing from third-party
+ * servers (see also: no cookie banner needed).
  */
 remove_action('wp_head', 'print_emoji_detection_script', 7);
 remove_action('wp_print_styles', 'print_emoji_styles');
@@ -54,8 +54,8 @@ remove_action('admin_print_styles', 'print_emoji_styles');
 add_filter('emoji_svg_url', '__return_false');
 
 /**
- * Version einer Asset-Datei: Änderungszeitpunkt (verhindert Browser-Caching beim Entwickeln).
- * Fällt auf die Theme-Version zurück, falls die Datei (noch) nicht existiert.
+ * Version of an asset file: its modification time (prevents browser caching during development).
+ * Falls back to the theme version if the file doesn't exist (yet).
  */
 function wildtierhilfe_asset_version($relative_path)
 {
@@ -64,9 +64,9 @@ function wildtierhilfe_asset_version($relative_path)
 }
 
 /**
- * Block-Editor: Aus Vorlagen eingefügte Blöcke (Karte, Infobox, Tierart …) voll
- * bearbeitbar machen. Ohne diese Einstellung sperrt WordPress sie auf
- * "nur Inhalt" – dann fehlen u. a. Ausrichtung, Farben und Stile.
+ * Block editor: make blocks inserted from patterns (card, info box, animal …)
+ * fully editable. Without this setting WordPress locks them to "content only",
+ * which hides alignment, colors and styles, among other things.
  */
 function wildtierhilfe_editor_settings($settings)
 {
@@ -76,7 +76,7 @@ function wildtierhilfe_editor_settings($settings)
 add_filter('block_editor_settings_all', 'wildtierhilfe_editor_settings');
 
 /**
- * Block-Editor: Schalter "Volle Breite" für Karten.
+ * Block editor: "Full width" toggle for cards.
  */
 function wildtierhilfe_enqueue_editor_assets()
 {
@@ -91,7 +91,7 @@ function wildtierhilfe_enqueue_editor_assets()
 add_action('enqueue_block_editor_assets', 'wildtierhilfe_enqueue_editor_assets');
 
 /**
- * CSS und JavaScript einbinden.
+ * Enqueue CSS and JavaScript.
  */
 function wildtierhilfe_enqueue_assets()
 {

@@ -1,6 +1,6 @@
 <?php
 /**
- * SVG-Upload in die Mediathek (für die Tab-Icons).
+ * SVG upload to the media library (for the tab icons).
  */
 
 if (!defined('ABSPATH')) {
@@ -8,8 +8,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * SVG-Upload in die Mediathek (für die Tab-Icons), nur für Nutzer, die ohnehin
- * beliebiges HTML einfügen dürfen (Administratoren) – SVGs können Skripte enthalten.
+ * SVG upload to the media library (for the tab icons), only for users who may
+ * insert arbitrary HTML anyway (administrators) – SVGs can contain scripts.
  */
 function wildtierhilfe_svg_upload_mimes($mimes)
 {
@@ -20,7 +20,7 @@ function wildtierhilfe_svg_upload_mimes($mimes)
 }
 add_filter('upload_mimes', 'wildtierhilfe_svg_upload_mimes');
 
-// WordPress erkennt den Dateityp von SVGs nicht immer selbst
+// WordPress doesn't always detect the file type of SVGs by itself
 function wildtierhilfe_svg_check_filetype($data, $file, $filename)
 {
 	if (current_user_can('unfiltered_html') && strtolower(pathinfo($filename, PATHINFO_EXTENSION)) === 'svg') {

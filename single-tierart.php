@@ -1,8 +1,8 @@
 <?php
 /**
- * Seite einer Tierart (Backend → Tierarten): oben das Beitragsbild über den
- * ganzen Bildschirm mit dem Titel in der Mitte, darunter der Text in
- * Lesebreite, zentriert. Ohne Beitragsbild steht der Titel über dem Text.
+ * Page of an animal (admin → Tierarten): at the top the featured image across
+ * the whole screen with the title in the middle, below it the text in reading
+ * width, centered. Without a featured image the title is above the text.
  */
 ?>
 <?php get_header(); ?>

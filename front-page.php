@@ -1,9 +1,9 @@
 <?php
 /**
- * Startseite: Bilderrotation, dann der Inhalt der Seite "Startseite"
- * (Backend → Seiten, falls dort etwas steht), dann alle Startseiten-Abschnitte
- * (Backend → Startseite), sortiert nach "Reihenfolge".
- * Welche Seite die Startseite ist: Einstellungen → Lesen.
+ * Front page: carousel, then the content of the page "Startseite"
+ * (admin → Pages, if it has any), then all front page sections
+ * (admin → Startseite), sorted by "Order".
+ * Which page is the front page: Settings → Reading.
  */
 ?>
 <?php get_header(); ?>
@@ -24,7 +24,7 @@
 	<?php $abschnitte = wildtierhilfe_abschnitte(); ?>
 	<?php while ($abschnitte->have_posts()) : $abschnitte->the_post(); ?>
 		<?php
-		// Ratgeber-Abschnitt ausblenden, solange es keine Beiträge gibt
+		// Hide the guide section as long as there are no posts
 		if (wildtierhilfe_ist_ratgeber_abschnitt(get_post()) && !wildtierhilfe_hat_beitraege()) {
 			continue;
 		}

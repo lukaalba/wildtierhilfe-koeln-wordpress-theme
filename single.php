@@ -1,8 +1,8 @@
 <?php
 /**
- * Einzelner Ratgeber-Beitrag (Backend → Beiträge): oben das Beitragsbild über
- * die volle Breite mit dem Titel in der Mitte (wie bei den Tierarten), darunter
- * der Text in Lesebreite. Ohne Beitragsbild steht der Titel über dem Text.
+ * Single guide post (admin → Posts): at the top the featured image across the
+ * full width with the title in the middle (like the animals), below it the
+ * text in reading width. Without a featured image the title is above the text.
  */
 ?>
 <?php get_header(); ?>

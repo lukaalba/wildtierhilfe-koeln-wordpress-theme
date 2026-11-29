@@ -1,7 +1,7 @@
 /**
- * Block-Editor: Schalter in der Seitenleiste von Karten (Gruppen-Block mit
- * Stil "Karte"). Jeder Schalter setzt eine CSS-Klasse; das Aussehen dazu
- * steht in blocks.css.
+ * Block editor: toggles in the sidebar of cards (group block with style
+ * "Karte"). Each toggle sets a CSS class; the matching styles are in
+ * blocks.css.
  */
 (function (wp) {
 	var el = wp.element.createElement;
@@ -65,10 +65,9 @@
 	wp.hooks.addFilter('editor.BlockEdit', 'wildtierhilfe/karten-schalter', withKartenSchalter);
 
 	/**
-	 * Tierart ("Medien und Text" mit Stil "Tierart") und Gruppe mit Stil "Tab":
-	 * eigene Beschriftung für den Tab (tabs.js). Leer gelassen wird die
-	 * Überschrift des Blocks verwendet. Ausgegeben wird sie in functions.php
-	 * als data-tab-label.
+	 * Animal ("Media & Text" with style "Tierart") and group with style "Tab":
+	 * custom label for the tab (tabs.js). If left empty, the block's heading is
+	 * used. It is output as data-tab-label in inc/08-tabs.php.
 	 */
 	var TAB_BLOECKE = {
 		'core/media-text': { className: 'is-style-tierart', title: 'Tierart' },
@@ -115,9 +114,9 @@
 	wp.hooks.addFilter('editor.BlockEdit', 'wildtierhilfe/tab-beschriftung', withTabBeschriftung);
 
 	/**
-	 * Block "Tierarten-Vorschau": zeigt alle Tierarten (Backend → Tierarten) als
-	 * Tabs. Inhalt und Aussehen kommen aus functions.php; im Editor stehen die
-	 * Tierarten untereinander.
+	 * Block "Tierarten-Vorschau": shows all animals (admin → Tierarten) as tabs.
+	 * Content and markup come from inc/03-tierarten.php; in the editor the
+	 * animals are stacked.
 	 */
 	wp.blocks.registerBlockType('wildtierhilfe/tierarten', {
 		apiVersion: 3,
@@ -137,10 +136,10 @@
 	});
 
 	/**
-	 * Block "Beitrags-Übersicht": Beiträge als Karten. In der Seitenleiste
-	 * werden Beiträge hinzugefügt (Suche), sortiert (↑/↓) und entfernt (×).
-	 * Ohne Auswahl zeigt der Block die neuesten Beiträge (Anzahl einstellbar).
-	 * Ausgabe: functions.php (wildtierhilfe_render_beitraege).
+	 * Block "Beitrags-Übersicht": posts as cards. In the sidebar posts are added
+	 * (search), sorted (↑/↓) and removed (×). Without a selection the block
+	 * shows the latest posts (number adjustable).
+	 * Output: inc/05-beitraege.php (wildtierhilfe_render_beitraege).
 	 */
 	function BeitraegeAuswahl(props) {
 		var ausgewaehlt = props.attributes.beitraege || [];

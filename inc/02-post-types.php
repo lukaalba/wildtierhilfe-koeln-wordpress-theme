@@ -1,6 +1,6 @@
 <?php
 /**
- * Beitragstypen "Slide", "Abschnitt" und "Tierart" sowie die Backend-Liste der Abschnitte.
+ * Post types "slide", "abschnitt" (section) and "tierart" (animal), plus the admin list of sections.
  */
 
 if (!defined('ABSPATH')) {
@@ -8,9 +8,9 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Beitragstyp "Slide": die Bilder der Bilderrotation auf der Startseite.
- * Jeder Eintrag ist ein Bild (Beitragsbild); die Reihenfolge kommt aus dem Feld
- * "Reihenfolge". Nur im Backend sichtbar, keine eigenen Seiten im Frontend.
+ * Post type "slide": the images of the carousel on the front page.
+ * Each entry is one image (featured image); the order comes from the "Order"
+ * field. Only visible in the admin, no pages of their own on the frontend.
  */
 function wildtierhilfe_register_slide()
 {
@@ -38,12 +38,11 @@ function wildtierhilfe_register_slide()
 add_action('init', 'wildtierhilfe_register_slide');
 
 /**
- * Beitragstyp "Abschnitt": die Abschnitte der Startseite (Mission, Tiere,
- * Helfen, Kontakt …). Sie erscheinen untereinander auf der Startseite
- * (front-page.php), sortiert nach "Reihenfolge", jeweils mit ihrem Slug als
- * Anker. Eigene Seiten im Frontend gibt es nicht – die Einzelansicht leitet
- * zum Abschnitt auf der Startseite weiter, nur die Vorschau aus dem Editor
- * bleibt erreichbar.
+ * Post type "abschnitt": the sections of the front page (mission, animals,
+ * help, contact …). They appear one below the other on the front page
+ * (front-page.php), sorted by "Order", each with its slug as anchor. They have
+ * no pages of their own on the frontend – the single view redirects to the
+ * section on the front page, only the preview from the editor stays reachable.
  */
 function wildtierhilfe_register_abschnitt()
 {
@@ -63,11 +62,11 @@ function wildtierhilfe_register_abschnitt()
 			'not_found_in_trash' => __('Keine Abschnitte im Papierkorb.', 'wildtierhilfe'),
 		],
 		'public'              => false,
-		'publicly_queryable'  => true, // für die Vorschau im Editor
+		'publicly_queryable'  => true, // for the preview in the editor
 		'exclude_from_search' => true,
 		'show_ui'             => true,
-		'show_in_nav_menus'   => true, // Menüpunkte springen zum Abschnitt
-		'show_in_rest'        => true, // Block-Editor
+		'show_in_nav_menus'   => true, // menu items jump to the section
+		'show_in_rest'        => true, // block editor
 		'menu_position'       => 4,
 		'menu_icon'           => 'dashicons-admin-home',
 		'rewrite'             => ['slug' => 'abschnitt', 'with_front' => false],
@@ -77,10 +76,10 @@ function wildtierhilfe_register_abschnitt()
 add_action('init', 'wildtierhilfe_register_abschnitt');
 
 /**
- * Beitragstyp "Tierart": eine eigene Seite je Tierart (z. B. "/tiere/igel/").
- * Beitragsbild = großes Bild oben auf der Seite und Bild in der Vorschau.
- * Auf der Startseite zeigt der Block "Tierarten-Vorschau" alle Tierarten als
- * Tabs (Bild, Anfang des Textes, "Weiterlesen …"), sortiert nach "Reihenfolge".
+ * Post type "tierart": one page per animal species (e.g. "/tiere/igel/").
+ * Featured image = large image at the top of the page and image in the preview.
+ * On the front page the block "Tierarten-Vorschau" shows all animals as tabs
+ * (image, beginning of the text, "Weiterlesen …"), sorted by "Order".
  */
 function wildtierhilfe_register_tierart()
 {
@@ -115,9 +114,8 @@ function wildtierhilfe_register_tierart()
 add_action('init', 'wildtierhilfe_register_tierart');
 
 /**
- * Backend-Liste "Startseiten-Abschnitte": sortiert nach "Reihenfolge"
- * (kleinere Zahl = weiter oben), solange man nicht selbst auf eine Spalte zum
- * Sortieren klickt.
+ * Admin list "Startseiten-Abschnitte": sorted by "Order" (lower number = higher
+ * up), unless a column is clicked to sort by it.
  */
 function wildtierhilfe_abschnitte_admin_sortierung($query)
 {
@@ -128,7 +126,7 @@ function wildtierhilfe_abschnitte_admin_sortierung($query)
 add_action('pre_get_posts', 'wildtierhilfe_abschnitte_admin_sortierung');
 
 /**
- * Backend-Liste "Startseiten-Abschnitte": Spalte "Reihenfolge".
+ * Admin list "Startseiten-Abschnitte": "Reihenfolge" (order) column.
  */
 function wildtierhilfe_abschnitte_admin_spalten($columns)
 {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Tierarten: Abfrage, Tab-Beschriftung und -Icon, Block "Tierarten-Vorschau", ACF-Felder, weiterführende Beiträge.
+ * Animals: query, tab label and icon, block "Tierarten-Vorschau", ACF fields, related posts.
  */
 
 if (!defined('ABSPATH')) {
@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Alle veröffentlichten Tierarten, sortiert nach "Reihenfolge".
+ * All published animals, sorted by "Order".
  */
 function wildtierhilfe_tierarten()
 {
@@ -20,7 +20,7 @@ function wildtierhilfe_tierarten()
 }
 
 /**
- * Kurzer Text für den Tab einer Tierart: Feld "Tab-Beschriftung", sonst der Titel.
+ * Short text for an animal's tab: field "Tab-Beschriftung", otherwise the title.
  */
 function wildtierhilfe_tierart_label($post)
 {
@@ -29,9 +29,9 @@ function wildtierhilfe_tierart_label($post)
 }
 
 /**
- * Block "Tierarten-Vorschau" (Editor: Block einfügen → "Tierarten"): alle
- * Tierarten als Tierart-Blöcke (Bild + Text), die tabs.js zu Tabs zusammenfasst.
- * Im Editor zeigt editor.js eine Vorschau, gespeichert wird nur der Platzhalter.
+ * Block "Tierarten-Vorschau" (editor: insert block → "Tierarten"): all animals
+ * as animal blocks (image + text), which tabs.js combines into tabs.
+ * In the editor, editor.js shows a preview; only the placeholder is saved.
  */
 function wildtierhilfe_register_tierarten_block()
 {
@@ -39,14 +39,14 @@ function wildtierhilfe_register_tierarten_block()
 		'api_version'     => 3,
 		'title'           => __('Tierarten-Vorschau', 'wildtierhilfe'),
 		'category'        => 'widgets',
-		// Ausgabe nutzt das Markup von "Medien und Text" – dessen CSS lädt WordPress
-		// sonst nur, wenn der Block selbst auf der Seite steht
+		// The output uses the markup of "Media & Text" – otherwise WordPress only
+		// loads its CSS when that block itself is on the page
 		'style_handles'   => ['wp-block-media-text', 'wildtierhilfe-blocks'],
 		'supports'        => ['html' => false],
 		'render_callback' => 'wildtierhilfe_render_tierarten',
 	]);
 }
-add_action('init', 'wildtierhilfe_register_tierarten_block', 11); // nach dem Registrieren von blocks.css
+add_action('init', 'wildtierhilfe_register_tierarten_block', 11); // after registering blocks.css
 
 function wildtierhilfe_render_tierarten()
 {
@@ -56,7 +56,7 @@ function wildtierhilfe_render_tierarten()
 		$text = wildtierhilfe_tierart_vorschau_text($tierart);
 		$link = get_permalink($tierart);
 
-		// Ohne eigenes Icon (Feld "Tab-Icon") ein Platzhalter – auf dem Smartphone zeigen die Tabs nur Icons
+		// Without an icon of its own (field "Tab-Icon") a placeholder – on phones the tabs only show icons
 		$icon = wildtierhilfe_tierart_icon($tierart)
 			?: get_theme_file_uri('assets/icons/Placeholder.svg');
 
@@ -84,8 +84,8 @@ function wildtierhilfe_render_tierarten()
 }
 
 /**
- * Icon für den Tab einer Tierart (tabs.js zeigt es vor dem Namen): Feld
- * "Tab-Icon" aus der Mediathek, sonst null.
+ * Icon for an animal's tab (tabs.js shows it before the name): field
+ * "Tab-Icon" from the media library, otherwise null.
  */
 function wildtierhilfe_tierart_icon($tierart)
 {
@@ -94,9 +94,9 @@ function wildtierhilfe_tierart_icon($tierart)
 }
 
 /**
- * Text der Vorschau: der "Textauszug" (Seitenleiste im Editor), sonst der
- * Anfang des Textes. Etwas länger als nötig – die Vorschau kürzt per CSS
- * auf 5 Zeilen (blocks.css).
+ * Preview text: the excerpt (editor sidebar), otherwise the beginning of the
+ * text. Slightly longer than needed – the preview is clamped to 5 lines via CSS
+ * (blocks.css).
  */
 function wildtierhilfe_tierart_vorschau_text($post)
 {
@@ -104,7 +104,7 @@ function wildtierhilfe_tierart_vorschau_text($post)
 }
 
 /**
- * ACF: kurze Tab-Beschriftung für Tierarten (z. B. "Bilche" statt
+ * ACF: short tab label for animals (e.g. "Bilche" instead of
  * "Bilche (Garten- und Siebenschläfer)").
  */
 function wildtierhilfe_tierart_acf_felder()
@@ -169,8 +169,7 @@ function wildtierhilfe_tierart_acf_felder()
 add_action('acf/init', 'wildtierhilfe_tierart_acf_felder');
 
 /**
- * Höchstens 3 weiterführende Beiträge: Beim Speichern mit mehr erscheint ein
- * Hinweis am Feld.
+ * At most 3 related posts: saving with more shows a notice at the field.
  */
 const WILDTIERHILFE_MAX_WEITERE_BEITRAEGE = 3;
 
@@ -185,14 +184,14 @@ function wildtierhilfe_validate_weitere_beitraege($valid, $value)
 add_filter('acf/validate_value/key=field_wildtierhilfe_weitere_beitraege', 'wildtierhilfe_validate_weitere_beitraege', 10, 2);
 
 /**
- * Weiterführende Beiträge einer Tierart (Feld "Weiterführende Beiträge"),
- * nur veröffentlichte, höchstens 3.
+ * Related posts of an animal (field "Weiterführende Beiträge"), published only,
+ * at most 3.
  */
 function wildtierhilfe_weitere_beitraege($post = null)
 {
 	$ids = function_exists('get_field') ? get_field('weitere_beitraege', $post) : [];
 
-	// Leere Werte aussortieren: get_post('') liefert sonst die aktuelle Seite selbst
+	// Drop empty values: get_post('') would otherwise return the current page itself
 	$ids = array_filter(array_map('intval', (array) $ids));
 
 	$beitraege = array_values(array_filter(array_map('get_post', $ids), function ($beitrag) {

@@ -12,11 +12,11 @@
 
 <a class="skip-link" href="#main"><?php esc_html_e('Zum Inhalt springen', 'wildtierhilfe'); ?></a>
 
-<?php // Auf der Startseite und Tierart-Seiten liegt der Header transparent über dem großen Bild (nav.js schaltet um) ?>
+<?php // On the front page and animal pages the header lies transparently over the large image (nav.js toggles it) ?>
 <header id="site-header" class="site-header<?php echo wildtierhilfe_has_hero() ? ' is-transparent' : ''; ?>">
 	<div class="container site-header__inner">
 
-		<!-- Logo + Vereinsname -->
+		<!-- Logo + association name -->
 		<a class="site-brand" href="<?php echo esc_url(home_url('/')); ?>">
 			<?php
 			$logo_id = get_theme_mod('custom_logo');
@@ -30,7 +30,7 @@
 			<span class="site-brand__name"><?php echo esc_html(get_bloginfo('name')); ?></span>
 		</a>
 
-		<!-- Hamburger-Button (ausgeblendet, wenn alle Menüpunkte in den Header passen – nav.js) -->
+		<!-- Hamburger button (hidden when all menu items fit into the header – nav.js) -->
 		<button id="nav-toggle" class="nav-toggle" type="button"
 			aria-controls="primary-nav" aria-expanded="false"
 			aria-label="<?php esc_attr_e('Menü öffnen', 'wildtierhilfe'); ?>">
@@ -45,7 +45,7 @@
 			</svg>
 		</button>
 
-		<!-- Hauptmenü -->
+		<!-- Main menu -->
 		<nav id="primary-nav" class="main-nav" aria-label="<?php esc_attr_e('Hauptmenü', 'wildtierhilfe'); ?>">
 			<?php
 			wp_nav_menu([

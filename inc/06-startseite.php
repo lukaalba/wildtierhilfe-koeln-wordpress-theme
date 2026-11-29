@@ -1,6 +1,6 @@
 <?php
 /**
- * Startseite: Abschnitte, Bilderrotation (Hero, Customizer), Mitgliedsantrag, Weiterleitungen zu Abschnitten.
+ * Front page: sections, carousel (hero, customizer), membership form, redirects to sections.
  */
 
 if (!defined('ABSPATH')) {
@@ -8,8 +8,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Seiten mit großem Bild oben (Startseite: Bilderrotation, Tierart und
- * Ratgeber-Beitrag: Beitragsbild). Der Header liegt dann transparent darüber.
+ * Pages with a large image at the top (front page: carousel; animal and guide
+ * post: featured image). The header then lies transparently on top of it.
  */
 function wildtierhilfe_has_hero()
 {
@@ -17,7 +17,7 @@ function wildtierhilfe_has_hero()
 }
 
 /**
- * Alle Abschnitte der Startseite, sortiert nach "Reihenfolge".
+ * All sections of the front page, sorted by "Order".
  */
 function wildtierhilfe_abschnitte()
 {
@@ -30,7 +30,7 @@ function wildtierhilfe_abschnitte()
 }
 
 /**
- * Customizer: Überschrift und Text der Bilderrotation (für alle Bilder gleich).
+ * Customizer: heading and text of the carousel (the same for all images).
  */
 function wildtierhilfe_customize_register($wp_customize)
 {
@@ -59,7 +59,7 @@ function wildtierhilfe_customize_register($wp_customize)
 		'type'    => 'textarea',
 	]);
 
-	// PDF-Formulare: Links auf "?mitgliedsantrag" führen zur hier gewählten Datei
+	// PDF forms: links to "?mitgliedsantrag" lead to the file selected here
 	$wp_customize->add_section('wildtierhilfe_formulare', [
 		'title'    => __('Formulare (PDF)', 'wildtierhilfe'),
 		'priority' => 31,
@@ -78,9 +78,9 @@ function wildtierhilfe_customize_register($wp_customize)
 add_action('customize_register', 'wildtierhilfe_customize_register');
 
 /**
- * Feste Adresse für den Mitgliedsantrag: "?mitgliedsantrag" leitet zur im
- * Customizer gewählten PDF weiter. So bleibt der Link im Button gleich, auch
- * wenn die PDF ausgetauscht wird.
+ * Fixed URL for the membership form: "?mitgliedsantrag" redirects to the PDF
+ * selected in the customizer. This way the link in the button stays the same,
+ * even when the PDF is replaced.
  */
 function wildtierhilfe_mitgliedsantrag_redirect()
 {
@@ -100,8 +100,8 @@ function wildtierhilfe_hero_text_default()
 }
 
 /**
- * Startseite mit Bilderrotation: Klasse "has-hero" am body – das Karussell
- * beginnt dann ganz oben und der Header liegt darüber (style.css).
+ * Pages with a hero: class "has-hero" on the body – the carousel/image then
+ * starts at the very top and the header lies on top of it (style.css).
  */
 function wildtierhilfe_body_class($classes)
 {
@@ -114,8 +114,8 @@ function wildtierhilfe_body_class($classes)
 add_filter('body_class', 'wildtierhilfe_body_class');
 
 /**
- * Alle Abschnitte stehen auf der Startseite, jeweils mit ihrem Slug als Anker
- * (siehe front-page.php). Diese URL führt zu einem Abschnitt: "<Startseiten-URL>/#slug".
+ * All sections are on the front page, each with its slug as anchor
+ * (see front-page.php). This URL leads to a section: "<front page URL>/#slug".
  */
 function wildtierhilfe_post_anchor_url($post)
 {
@@ -123,10 +123,10 @@ function wildtierhilfe_post_anchor_url($post)
 }
 
 /**
- * Die Einzelansicht eines Abschnitts leitet zum Abschnitt auf der Startseite
- * weiter. Vorschauen aus dem Editor bleiben erreichbar.
- * Alte Links aus der Zeit, als die Abschnitte noch Beiträge waren
- * (z. B. ".../2025/10/23/mission/" aus Suchmaschinen), führen ebenfalls dorthin.
+ * The single view of a section redirects to the section on the front page.
+ * Previews from the editor stay reachable.
+ * Old links from the time when the sections were still posts
+ * (e.g. ".../2025/10/23/mission/" from search engines) lead there as well.
  */
 function wildtierhilfe_abschnitt_redirect()
 {
@@ -135,7 +135,7 @@ function wildtierhilfe_abschnitt_redirect()
 		exit;
 	}
 
-	// Letzter Teil der aufgerufenen Adresse, z. B. "mission" aus ".../2025/10/23/mission/"
+	// Last part of the requested URL, e.g. "mission" from ".../2025/10/23/mission/"
 	$name = is_404() ? sanitize_title(basename((string) $GLOBALS['wp']->request)) : '';
 	if ($name !== '') {
 		$abschnitt = get_page_by_path($name, OBJECT, 'abschnitt');
@@ -144,7 +144,7 @@ function wildtierhilfe_abschnitt_redirect()
 			exit;
 		}
 
-		// Alte Beitrags-Links mit Datum (".../2026/11/09/erste-hilfe/") → "/ratgeber/erste-hilfe/"
+		// Old post links with date (".../2026/11/09/erste-hilfe/") → "/ratgeber/erste-hilfe/"
 		$beitrag = get_page_by_path($name, OBJECT, 'post');
 		if ($beitrag && $beitrag->post_status === 'publish') {
 			wp_safe_redirect(get_permalink($beitrag), 301);

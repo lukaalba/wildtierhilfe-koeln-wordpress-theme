@@ -8,9 +8,9 @@ Text Domain: wildtierhilfe
 */
 
 /* ==========================================================================
-   Schrift: Rubik (lokal)
-   Variable Schrift (Stärken 300–900) als WOFF2, umgewandelt aus
-   "Rubik-VariableFont_wght.ttf" aus dem Google-Fonts-Download.
+   Font: Rubik (self-hosted)
+   Variable font (weights 300–900) as WOFF2, converted from
+   "Rubik-VariableFont_wght.ttf" from the Google Fonts download.
    ========================================================================== */
 @font-face {
 	font-family: "Rubik";
@@ -21,7 +21,7 @@ Text Domain: wildtierhilfe
 }
 
 /* ==========================================================================
-   Design-Werte aus dem Entwurf
+   Design tokens from the mockup
    ========================================================================== */
 :root {
 	--color-brand: #245b38;
@@ -33,13 +33,13 @@ Text Domain: wildtierhilfe
 
 	--font-main: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-	--header-height: 4rem; /* Höhe des Headers (80 px); Logo und Hamburger werden darin vertikal zentriert */
+	--header-height: 4rem; /* Header height (80 px); logo and hamburger are vertically centered in it */
 	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 	--shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
 /* ==========================================================================
-   Grundlagen
+   Basics
    ========================================================================== */
 *,
 *::before,
@@ -49,7 +49,7 @@ Text Domain: wildtierhilfe
 
 html {
 	scroll-behavior: smooth;
-	scroll-padding-top: calc(var(--header-height) + 1rem); /* Anker nicht unter dem fixen Header */
+	scroll-padding-top: calc(var(--header-height) + 1rem); /* anchors not hidden under the fixed header */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -58,15 +58,15 @@ html {
 	}
 }
 
-/* Flex-Spalte: main füllt den freien Platz, der Footer sitzt so auch bei wenig
-   Inhalt am unteren Bildschirmrand. */
+/* Flex column: main fills the free space, so the footer sits at the bottom of
+   the screen even with little content. */
 body {
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
 	margin: 0;
-	padding-top: var(--header-height); /* Platz für den fixen Header */
-	background: var(--color-mint); /* färbt auf dem iPhone den Bereich der Statusleiste */
+	padding-top: var(--header-height); /* space for the fixed header */
+	background: var(--color-mint); /* colors the status bar area on iPhones */
 	color: var(--color-text);
 	font-family: var(--font-main);
 	line-height: 1.5;
@@ -88,9 +88,9 @@ img {
 	outline-offset: 2px;
 }
 
-/* Inhaltsbreite wie im Entwurf: Die maximale Breite wächst stufenweise mit dem
-   Bildschirm (so verhält sich "container mx-auto px-6" in Tailwind).
-   Der Header hebt die max-width auf (siehe .site-header__inner). */
+/* Content width as in the mockup: the maximum width grows in steps with the
+   screen (this is how "container mx-auto px-6" behaves in Tailwind).
+   The header removes the max-width (see .site-header__inner). */
 .container {
 	width: 100%;
 	margin-inline: auto;
@@ -127,7 +127,7 @@ img {
 	}
 }
 
-/* "Zum Inhalt springen" – nur bei Tastaturfokus sichtbar */
+/* "Skip to content" – only visible on keyboard focus */
 .skip-link {
 	position: absolute;
 	left: -9999px;
@@ -158,20 +158,20 @@ img {
 	transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
 }
 
-/* Über dem Karussell: ohne Hintergrund, Schrift und Hamburger weiß.
-   nav.js entfernt die Klasse, sobald das Karussell aus dem Blickfeld ist. */
+/* Over the carousel: no background, white text and hamburger.
+   nav.js removes the class as soon as the carousel is out of view. */
 .site-header.is-transparent {
 	background-color: transparent;
 	color: #fff;
 	box-shadow: none;
 }
 
-/* Startseite: kein Platz für den Header reservieren – das Karussell liegt darunter */
+/* Pages with a hero: don't reserve space for the header – the carousel/image lies beneath it */
 body.has-hero {
 	padding-top: 0;
 }
 
-/* Unterhalb der WordPress-Admin-Leiste (nur für eingeloggte Benutzer) */
+/* Below the WordPress admin bar (only for logged-in users) */
 body.admin-bar .site-header {
 	top: 32px;
 }
@@ -182,19 +182,19 @@ body.admin-bar .site-header {
 	}
 }
 
-/* Bis 600 px scrollt die Admin-Leiste mit der Seite weg; der Header rückt nach (nav.js) */
+/* Up to 600 px the admin bar scrolls away with the page; the header follows (nav.js) */
 @media (max-width: 600px) {
 	body.admin-bar .site-header {
 		top: var(--admin-bar-offset, 46px);
 	}
 }
 
-/* Logo links, Hamburger rechts. Das Menü selbst ist absolut positioniert
-   und damit kein drittes Element in dieser Zeile.
-   Ohne max-width des .container: Logo und Hamburger halten auf jeder Breite
-   denselben Randabstand wie auf dem Smartphone (padding-inline: 1.5rem). */
+/* Logo left, hamburger right. The menu itself is absolutely positioned and
+   therefore not a third item in this row.
+   Without the .container max-width: logo and hamburger keep the same edge
+   spacing on every width as on phones (padding-inline: 1.5rem). */
 .site-header__inner {
-	position: relative; /* Bezugspunkt für das ausklappende Menü */
+	position: relative; /* reference point for the dropdown menu */
 	max-width: none;
 	display: flex;
 	align-items: center;
@@ -202,7 +202,7 @@ body.admin-bar .site-header {
 	height: var(--header-height);
 }
 
-/* Logo + Vereinsname */
+/* Logo + association name */
 .site-brand {
 	display: flex;
 	align-items: center;
@@ -238,8 +238,8 @@ body.admin-bar .site-header {
 	font-weight: 600;
 }
 
-/* Smartphone: kleinere Schrift, damit der Vereinsname auf zwei Zeilen passt
-   (zusammen nicht höher als das Logo); "balance" teilt ihn gleichmäßig auf */
+/* Phones: smaller font, so the association name fits on two lines (together
+   not taller than the logo); "balance" splits it evenly */
 @media (max-width: 639px) {
 	.site-brand__name {
 		font-size: 1rem; /* 16 px */
@@ -248,9 +248,9 @@ body.admin-bar .site-header {
 	}
 }
 
-/* Hamburger-Button (auf allen Bildschirmbreiten sichtbar) */
+/* Hamburger button (visible on all screen widths) */
 .nav-toggle {
-	flex-shrink: 0; /* auf schmalen Smartphones nicht vom Vereinsnamen zusammengedrückt */
+	flex-shrink: 0; /* not squeezed by the association name on narrow phones */
 	padding: 0.5rem;
 	border: 0;
 	border-radius: 0.25rem;
@@ -265,17 +265,17 @@ body.admin-bar .site-header {
 	height: 2rem;
 }
 
-/* Hamburger im geschlossenen, X im geöffneten Zustand */
+/* Hamburger when closed, X when open */
 .nav-toggle[aria-expanded="true"] .nav-toggle__icon--open,
 .nav-toggle[aria-expanded="false"] .nav-toggle__icon--close {
 	display: none;
 }
 
 /* ==========================================================================
-   Hauptmenü
-   Klappt unter dem Header als weiße Karte auf: auf dem Smartphone über die
-   volle Breite, ab 768 px über die rechte Bildschirmhälfte
-   (jeweils 1rem Abstand zu den Bildschirmrändern).
+   Main menu
+   Opens below the header as a white card: full width on phones, the right
+   half of the screen from 768 px
+   (1rem distance to the screen edges in both cases).
    ========================================================================== */
 .main-nav {
 	display: none;
@@ -288,7 +288,7 @@ body.admin-bar .site-header {
 	padding: 1rem 0.75rem;
 	border-radius: 1rem;
 	background: #fff;
-	color: var(--color-brand); /* nicht vom (evtl. weißen) Header erben */
+	color: var(--color-brand); /* don't inherit from the (possibly white) header */
 	box-shadow: var(--shadow-xl);
 }
 
@@ -328,8 +328,8 @@ body.admin-bar .main-nav {
 	background: var(--color-mint);
 }
 
-/* Menüpunkte mit Untermenü (z. B. "Informationsmaterial") werden durch
-   Trennlinien vom Rest abgesetzt. */
+/* Menu items with a submenu (e.g. "Informationsmaterial") are set apart from
+   the rest by divider lines. */
 .main-nav .menu-item-has-children,
 .main-nav .menu-item-has-children + li {
 	margin-top: 0.5rem;
@@ -337,7 +337,7 @@ body.admin-bar .main-nav {
 	border-top: 1px solid #e5e7eb;
 }
 
-/* Untermenü: eingerückt und etwas kleiner */
+/* Submenu: indented and slightly smaller */
 .main-nav .sub-menu {
 	padding: 0 0 0.5rem 1rem;
 }
@@ -349,9 +349,9 @@ body.admin-bar .main-nav {
 }
 
 /* --------------------------------------------------------------------------
-   Ausgeschriebenes Menü (.is-expanded, setzt nav.js): Passen alle Menüpunkte
-   neben das Logo, stehen sie in der Header-Zeile, sonst alle im Hamburger-Menü.
-   Untermenüs klappen beim Darüberfahren als weiße Karte auf.
+   Expanded menu (.is-expanded, set by nav.js): if all menu items fit next to
+   the logo, they sit in the header row, otherwise all go into the hamburger
+   menu. Submenus open on hover as a white card.
    -------------------------------------------------------------------------- */
 .site-header.is-expanded .site-header__inner {
 	gap: 2rem;
@@ -378,7 +378,7 @@ body.admin-bar .main-nav {
 	padding: 0;
 	border-radius: 0;
 	background: none;
-	color: inherit; /* weiß über dem Karussell */
+	color: inherit; /* white over the carousel */
 	box-shadow: none;
 }
 
@@ -408,7 +408,7 @@ body.admin-bar .main-nav {
 	position: relative;
 }
 
-/* Pfeil nach unten hinter Menüpunkten mit Untermenü */
+/* Down arrow after menu items with a submenu */
 .site-header.is-expanded .main-nav .menu-item-has-children > a::after {
 	content: "";
 	display: inline-block;
@@ -438,21 +438,21 @@ body.admin-bar .main-nav {
 }
 
 /* ==========================================================================
-   Bilderrotation (template-parts/hero.php, slider.js)
-   Füllt den Bildschirm unter dem Header. Die Bilder liegen übereinander und
-   werden über die Klasse .is-active ein- und ausgeblendet.
+   Carousel (template-parts/hero.php, slider.js)
+   Fills the screen below the header. The images are stacked and are shown
+   and hidden via the .is-active class.
    ========================================================================== */
 .hero {
 	position: relative;
-	height: 100vh; /* für Browser ohne svh */
-	height: 100svh; /* sichtbarer Bereich bei eingeblendeter Browserleiste, inkl. des Headers */
+	height: 100vh; /* for browsers without svh */
+	height: 100svh; /* visible area with the browser toolbar shown, incl. the header */
 	min-height: 20rem;
 	overflow: hidden;
-	background: var(--color-brand); /* sichtbar, solange noch kein Bild hinterlegt ist */
+	background: var(--color-brand); /* visible as long as no image has been added */
 	color: #fff;
 }
 
-/* Die Admin-Leiste (nur eingeloggt) schiebt das Karussell um ihre eigene Höhe nach unten */
+/* The admin bar (logged in only) pushes the carousel down by its own height */
 body.admin-bar .hero {
 	height: calc(100vh - 32px);
 	height: calc(100svh - 32px);
@@ -482,7 +482,7 @@ body.admin-bar .hero {
 	object-fit: cover;
 }
 
-/* Dunkle Ebene über den Bildern, damit der Text lesbar bleibt */
+/* Dark overlay over the images, so the text stays readable */
 .hero__slides::after {
 	content: "";
 	position: absolute;
@@ -521,7 +521,7 @@ body.admin-bar .hero {
 	}
 }
 
-/* Pfeile links und rechts – auf dem Smartphone wird stattdessen gewischt */
+/* Arrows left and right – on phones you swipe instead */
 .hero__arrow {
 	position: absolute;
 	top: 50%;
@@ -563,7 +563,7 @@ body.admin-bar .hero {
 	}
 }
 
-/* Punkte unten: der aktive Punkt wird zum Balken */
+/* Dots at the bottom: the active dot becomes a bar */
 .hero__dots {
 	position: absolute;
 	bottom: 1.5rem;
@@ -590,15 +590,15 @@ body.admin-bar .hero {
 }
 
 /* ==========================================================================
-   Großes Bild oben auf Tierart-Seiten und Ratgeber-Beiträgen
+   Large image at the top of animal pages and guide posts
    (template-parts/seitenbild.php)
-   Wie die Bilderrotation, aber nur 85 % der Bildschirmhöhe, damit der Anfang
-   des Textes zu sehen ist. Der Titel steht in der Mitte, der Header liegt
-   transparent darüber (nav.js).
+   Like the carousel, but only 85 % of the screen height, so the beginning of
+   the text is visible. The title is in the middle, the header lies
+   transparently on top (nav.js).
    ========================================================================== */
 .seitenbild {
 	position: relative;
-	height: 85vh; /* für Browser ohne svh */
+	height: 85vh; /* for browsers without svh */
 	height: 85svh;
 	min-height: 20rem;
 	overflow: hidden;
@@ -614,7 +614,7 @@ body.admin-bar .hero {
 	object-fit: cover;
 }
 
-/* Dunkle Ebene über dem Bild, damit Titel und Header lesbar bleiben */
+/* Dark overlay over the image, so title and header stay readable */
 .seitenbild::after {
 	content: "";
 	position: absolute;
@@ -624,7 +624,7 @@ body.admin-bar .hero {
 
 .seitenbild__content {
 	position: relative;
-	z-index: 1; /* über der dunklen Ebene */
+	z-index: 1; /* above the dark overlay */
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -644,8 +644,8 @@ body.admin-bar .hero {
 	background: #fff;
 }
 
-/* "Mehr zum Thema": Links zu Beiträgen unter dem Text einer Tierart
-   (Feld "Weiterführende Beiträge", single-tierart.php) */
+/* "Mehr zum Thema" (related): links to posts below the text of an animal
+   (field "Weiterführende Beiträge", single-tierart.php) */
 .weiterlesen {
 	margin-top: 3.5rem;
 	padding-top: 2.5rem;
@@ -661,8 +661,8 @@ body.admin-bar .hero {
 	color: var(--color-brand);
 }
 
-/* Bis zu 3 Links nebeneinander, jeweils ein Drittel breit und mittig –
-   auf dem Smartphone untereinander */
+/* Up to 3 links side by side, each one third wide and centered –
+   stacked on phones */
 .weiterlesen__liste {
 	display: flex;
 	flex-direction: column;
@@ -717,10 +717,10 @@ body.admin-bar .hero {
 
 
 /* ==========================================================================
-   Beiträge auf der Startseite (index.php)
-   Jeder Beitrag ist ein Abschnitt über die volle Breite; die Hintergrundfarbe
-   wechselt ab: 1. weiß, 2. mint, 3. weiß usw. Im Beitrag kann über das
-   ACF-Feld "Hintergrundfarbe" eine feste Farbe gewählt werden (.entry--…).
+   Sections on the front page (index.php)
+   Each section spans the full width; the background color alternates:
+   1. white, 2. mint, 3. white etc. A fixed color can be chosen per section via
+   the ACF field "Hintergrundfarbe" (.entry--…).
    ========================================================================== */
 .entry {
 	padding-block: 4rem;
@@ -753,13 +753,13 @@ body.admin-bar .hero {
 	}
 }
 
-/* Lesbare Zeilenlänge statt der vollen Containerbreite */
+/* Readable line length instead of the full container width */
 .entry__inner {
 	max-width: 56rem;
 }
 
-/* Breiter Inhalt (80rem): Abschnitte mit Tierarten (Bild + Text nebeneinander),
-   mit Beitrags-Übersicht und mit ACF-Feld "Inhaltsbreite: Volle Breite" */
+/* Wide content (80rem): sections with animals (image + text side by side),
+   with the post overview and with the ACF field "Inhaltsbreite: Volle Breite" */
 .entry__inner:has(.is-style-tierart),
 .entry__inner:has(.beitrags-uebersicht),
 .entry--breit .entry__inner {
@@ -768,12 +768,12 @@ body.admin-bar .hero {
 
 .entry__title {
 	margin: 0 0 2.5rem;
-	font-size: clamp(1.625rem, 7vw, 2.25rem); /* schmale Smartphones: kleiner, damit lange Wörter passen */
+	font-size: clamp(1.625rem, 7vw, 2.25rem); /* narrow phones: smaller, so long words fit */
 	line-height: 1.2;
 	font-weight: 700;
 	text-align: center;
 	color: var(--color-brand);
-	hyphens: auto; /* Notlösung, falls ein Wort trotzdem nicht passt */
+	hyphens: auto; /* fallback in case a word still doesn't fit */
 }
 
 @media (min-width: 768px) {
@@ -796,8 +796,8 @@ body.admin-bar .hero {
 	margin-bottom: 0;
 }
 
-/* Überschriften im Beitrag. :where() hält die Spezifität niedrig, damit
-   Karten, Infoboxen usw. (blocks.css) eigene Größen setzen können. */
+/* Headings in the content. :where() keeps the specificity low, so cards,
+   info boxes etc. (blocks.css) can set their own sizes. */
 .entry__content :where(h2, h3, h4) {
 	line-height: 1.25;
 	font-weight: 700;
@@ -823,7 +823,7 @@ main {
 	background: #fff;
 }
 
-/* Die Admin-Leiste (nur eingeloggt) verschiebt die Seite um ihre eigene Höhe */
+/* The admin bar (logged in only) shifts the page by its own height */
 body.admin-bar {
 	min-height: calc(100vh - 32px);
 }
@@ -858,7 +858,7 @@ body.admin-bar {
 	opacity: 0.8;
 }
 
-/* Menü "Footer" – erscheint nur, wenn ihm unter Design → Menüs ein Menü zugewiesen ist */
+/* "Footer" menu – only appears when a menu is assigned to it under Appearance → Menus */
 .site-footer__nav ul {
 	display: flex;
 	flex-wrap: wrap;

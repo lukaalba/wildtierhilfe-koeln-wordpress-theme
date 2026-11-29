@@ -1,14 +1,14 @@
 <?php
 /**
- * Wildtierhilfe Theme – Grundeinrichtung
+ * Wildtierhilfe theme – loads the files in inc/
  */
 
 if (!defined('ABSPATH')) {
 	exit;
 }
 
-// In Reihenfolge der Nummern laden: Hooks mit gleicher Priorität laufen in der
-// Reihenfolge, in der sie registriert werden. Neue Dateien in inc/ hier eintragen.
+// Load in numeric order: hooks with the same priority run in the order in which
+// they were registered. Add new files in inc/ here.
 require_once __DIR__ . '/inc/01-setup.php';
 require_once __DIR__ . '/inc/02-post-types.php';
 require_once __DIR__ . '/inc/03-tierarten.php';

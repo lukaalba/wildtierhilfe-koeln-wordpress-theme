@@ -1,10 +1,10 @@
 <?php
 /**
- * Großes Titelbild oben auf einer Einzelseite (Tierart, Ratgeber-Beitrag):
- * das Beitragsbild über die volle Breite mit dem Titel in der Mitte.
- * Nur innerhalb der Schleife und nur mit Beitragsbild verwenden – ohne Bild
- * steht der Titel stattdessen über dem Text (siehe single.php).
- * CSS: .seitenbild in style.css; der Header liegt transparent darüber (nav.js).
+ * Large title image at the top of a single page (animal, guide post): the
+ * featured image across the full width with the title in the middle.
+ * Only use inside the loop and only with a featured image – without an image
+ * the title is shown above the text instead (see single.php).
+ * CSS: .seitenbild in style.css; the header lies transparently on top (nav.js).
  */
 ?>
 <div class="seitenbild">

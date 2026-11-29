@@ -1,6 +1,6 @@
 <?php
 /**
- * Block-Stile und Vorlagen, Darstellung von Inhalts-Abschnitten (ACF).
+ * Block styles and patterns, display options of content sections (ACF).
  */
 
 if (!defined('ABSPATH')) {
@@ -8,9 +8,9 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Block-Stile "Infobox", "Aufruf" (Gruppe), "Tierart" (Medien und Text) und
- * "Karte" (Gruppe) mit passenden Vorlagen
- * (Editor: Block einfügen → Vorlagen). CSS: blocks.css
+ * Block styles "Infobox", "Aufruf" (group), "Tierart" (media & text) and
+ * "Karte" (group) with matching patterns
+ * (editor: insert block → patterns). CSS: blocks.css
  */
 function wildtierhilfe_register_block_styles()
 {
@@ -21,7 +21,7 @@ function wildtierhilfe_register_block_styles()
 		wildtierhilfe_asset_version('blocks.css')
 	);
 
-	// Absatz "Einleitung": größerer, zentrierter Text unter einer Abschnitts-Überschrift
+	// Paragraph "Einleitung" (intro): larger, centered text below a section heading
 	register_block_style('core/paragraph', [
 		'name'         => 'einleitung',
 		'label'        => __('Einleitung', 'wildtierhilfe'),
@@ -48,7 +48,7 @@ function wildtierhilfe_register_block_styles()
 <!-- /wp:group -->',
 	]);
 
-	// Tierart: "Medien und Text"-Block; das Bild wechselt automatisch rechts/links.
+	// Tierart (animal): "Media & Text" block; the image alternates right/left automatically.
 	register_block_style('core/media-text', [
 		'name'         => 'tierart',
 		'label'        => __('Tierart', 'wildtierhilfe'),
@@ -69,9 +69,9 @@ function wildtierhilfe_register_block_styles()
 <!-- /wp:media-text -->',
 	]);
 
-	// Karte: eine einzelne Karte mit Rahmen in Markengrün. Mehrere Karten
-	// hintereinander stehen automatisch zu zweit nebeneinander (blocks.css).
-	// Schalter "Volle Breite" und "Schatten statt Rahmen" in der Seitenleiste: editor.js
+	// Karte (card): a single card with a border in brand green. Several cards in a
+	// row are automatically shown two side by side (blocks.css).
+	// "Full width" and "Shadow instead of border" toggles in the sidebar: editor.js
 	register_block_style('core/group', [
 		'name'         => 'karte',
 		'label'        => __('Karte', 'wildtierhilfe'),
@@ -102,7 +102,7 @@ function wildtierhilfe_register_block_styles()
 <!-- /wp:group -->',
 	]);
 
-	// Aufruf: hervorgehobene Box mit zentriertem Text und Button.
+	// Aufruf (call to action): highlighted box with centered text and button.
 	register_block_style('core/group', [
 		'name'         => 'aufruf',
 		'label'        => __('Aufruf', 'wildtierhilfe'),
@@ -129,9 +129,9 @@ function wildtierhilfe_register_block_styles()
 <!-- /wp:group -->',
 	]);
 
-	// Tab: Gruppen mit Stil "Tab" direkt hintereinander werden auf der Website
-	// zu Tabs (tabs.js), im Editor stehen sie untereinander. Tab-Text: Seitenleiste
-	// → "Tab-Beschriftung" (editor.js). Darin sind alle Blöcke erlaubt, auch Karten.
+	// Tab: consecutive groups with style "Tab" become tabs on the website
+	// (tabs.js); in the editor they are stacked. Label: sidebar →
+	// "Tab-Beschriftung" (editor.js). Any block is allowed inside, cards included.
 	register_block_style('core/group', [
 		'name'         => 'tab',
 		'label'        => __('Tab', 'wildtierhilfe'),
@@ -154,8 +154,8 @@ function wildtierhilfe_register_block_styles()
 <!-- /wp:group -->',
 	]);
 
-	// Kontaktangabe: Icon + fette Bezeichnung + Wert. Das Icon wird über den
-	// Stil gewählt (Seitenleiste → Stile).
+	// Kontaktangabe (contact detail): icon + bold label + value. The icon is
+	// chosen via the style (sidebar → styles).
 	$kontakt_stile = [
 		'kontakt-email'     => __('Kontakt: E-Mail', 'wildtierhilfe'),
 		'kontakt-telefon'   => __('Kontakt: Telefon', 'wildtierhilfe'),
@@ -186,19 +186,19 @@ function wildtierhilfe_register_block_styles()
 <!-- /wp:group -->',
 	]);
 
-	// Popup: Gruppe mit Stil "Popup" und HTML-Anker (z. B. "spenden"). Auf der
-	// Website ist sie zunächst unsichtbar und öffnet sich als Fenster, sobald ein
-	// Link auf "#spenden" geklickt wird (popup.js). Im Editor steht sie als
-	// gestrichelte Box im Inhalt. Ein Bild darin (z. B. ein GiroCode) wird
-	// automatisch klein und zentriert angezeigt.
+	// Popup: group with style "Popup" and an HTML anchor (e.g. "spenden"). On the
+	// website it is hidden at first and opens as a dialog as soon as a link to
+	// "#spenden" is clicked (popup.js). In the editor it appears as a dashed box
+	// in the content. An image inside (e.g. a GiroCode) is automatically shown
+	// small and centered.
 	register_block_style('core/group', [
 		'name'         => 'popup',
 		'label'        => __('Popup', 'wildtierhilfe'),
 		'style_handle' => 'wildtierhilfe-blocks',
 	]);
 
-	// Bankangabe: erster Absatz = Bezeichnung, zweiter = Wert. Auf der Website
-	// kommt ein "Kopieren"-Knopf dazu (popup.js).
+	// Bankangabe (bank detail): first paragraph = label, second = value. On the
+	// website a "Copy" button is added (popup.js).
 	register_block_style('core/group', [
 		'name'         => 'bankangabe',
 		'label'        => __('Bankangabe', 'wildtierhilfe'),
@@ -217,8 +217,8 @@ function wildtierhilfe_register_block_styles()
 <!-- /wp:group -->';
 	};
 
-	// Spenden-Popup: die Wege zu spenden als ausklappbare Abschnitte (Block
-	// "Details"). Es ist immer nur einer offen (popup.js).
+	// Donation popup: the ways to donate as collapsible sections ("Details"
+	// block). Only one is open at a time (popup.js).
 	$abschnitt = function ($titel, $inhalt) {
 		return '<!-- wp:details -->
 <details class="wp-block-details"><summary>' . esc_html($titel) . '</summary>' . $inhalt . '</details>
@@ -271,8 +271,8 @@ function wildtierhilfe_register_block_styles()
 add_action('init', 'wildtierhilfe_register_block_styles');
 
 /**
- * CSS-Klassen eines Inhalts-Abschnitts (index.php, page.php) aus den ACF-Feldern
- * "Hintergrundfarbe" und "Inhaltsbreite".
+ * CSS classes of a content section (index.php, page.php) from the ACF fields
+ * "Hintergrundfarbe" (background color) and "Inhaltsbreite" (content width).
  */
 function wildtierhilfe_entry_classes()
 {
@@ -287,9 +287,9 @@ function wildtierhilfe_entry_classes()
 }
 
 /**
- * ACF: Darstellung von Beiträgen und Seiten (Seitenleiste im Editor):
- * Hintergrundfarbe ("Automatisch" = abwechselnd weiß/mint) und
- * Inhaltsbreite (Lesebreite 56rem oder volle Breite).
+ * ACF: display options of sections and pages (editor sidebar):
+ * background color ("Automatisch" = alternating white/mint) and
+ * content width (reading width 56rem or full width).
  */
 function wildtierhilfe_darstellung_acf_felder()
 {

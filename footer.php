@@ -1,8 +1,8 @@
 <?php
 /**
- * Footer: Copyright (aktuelles Jahr + Seitentitel), Untertitel und optional
- * das Menü "Footer" (z. B. Impressum, Datenschutz).
- * Seitentitel und Untertitel: Einstellungen → Allgemein.
+ * Footer: copyright (current year + site title), tagline and optionally the
+ * "Footer" menu (e.g. Impressum, Datenschutz).
+ * Site title and tagline: Settings → General.
  */
 ?>
 <footer class="site-footer">

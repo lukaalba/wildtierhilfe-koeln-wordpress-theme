@@ -1,5 +1,5 @@
-// Eingeloggt auf dem Smartphone: Die Admin-Leiste scrollt mit der Seite weg.
-// Der sichtbare Rest ihrer Höhe bestimmt, wie weit der Header nach unten rückt.
+// Logged in on a phone: the admin bar scrolls away with the page.
+// The still visible part of its height determines how far down the header moves.
 document.addEventListener('DOMContentLoaded', function () {
 	var adminBar = document.getElementById('wpadminbar');
 
@@ -17,8 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
 	update();
 });
 
-// Startseite: Header transparent, solange das Karussell hinter ihm zu sehen ist;
-// sobald es nach oben aus dem Bild gescrollt ist, normaler Header.
+// Pages with a hero: transparent header as long as the carousel/image behind it
+// is visible; once it has scrolled out of view at the top, regular header.
 document.addEventListener('DOMContentLoaded', function () {
 	var header = document.getElementById('site-header');
 	var hero = document.querySelector('.hero, .seitenbild');
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		return;
 	}
 
-	// Beobachtet wird nur der Bereich unterhalb des Headers.
+	// Only the area below the header is observed.
 	var headerBottom = Math.round(header.getBoundingClientRect().bottom);
 
 	new IntersectionObserver(function (entries) {
@@ -54,8 +54,8 @@ document.addEventListener('DOMContentLoaded', function () {
 		toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
 	}
 
-	// Alle Menüpunkte ausschreiben, wenn sie neben das Logo passen – sonst alle
-	// im Hamburger-Menü. Gemessen wird mit ausgeschriebenem Menü.
+	// Show all menu items when they fit next to the logo – otherwise put all of
+	// them into the hamburger menu. Measured with the expanded menu.
 	var header = document.getElementById('site-header');
 	var inner = header && header.querySelector('.site-header__inner');
 
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	if (inner) {
 		updateLayout();
 		window.addEventListener('resize', updateLayout);
-		// Mit der Webschrift ändern sich die Textbreiten
+		// Text widths change once the web font has loaded
 		if (document.fonts) {
 			document.fonts.ready.then(updateLayout);
 		}
@@ -82,14 +82,14 @@ document.addEventListener('DOMContentLoaded', function () {
 		setOpen(toggle.getAttribute('aria-expanded') !== 'true');
 	});
 
-	// Platzhalter-Links ("#") von Menüpunkten mit Untermenü sollen nicht nach oben springen.
+	// Placeholder links ("#") of menu items with a submenu shouldn't jump to the top.
 	nav.querySelectorAll('a[href="#"]').forEach(function (link) {
 		link.addEventListener('click', function (event) {
 			event.preventDefault();
 		});
 	});
 
-	// Menü schließen, sobald ein echter Link angeklickt wurde.
+	// Close the menu as soon as a real link has been clicked.
 	nav.addEventListener('click', function (event) {
 		var link = event.target.closest('a');
 		if (link && link.getAttribute('href') !== '#') {
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		}
 	});
 
-	// Mit Escape schließen.
+	// Close with Escape.
 	document.addEventListener('keydown', function (event) {
 		if (event.key === 'Escape') {
 			setOpen(false);

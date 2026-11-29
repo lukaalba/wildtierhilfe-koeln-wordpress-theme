@@ -1,6 +1,6 @@
 <?php
 /**
- * Eigenständige Seite (z. B. Impressum, Datenschutz). Inhalte: Backend → Seiten.
+ * Standalone page (e.g. Impressum, Datenschutz). Content: admin → Pages.
  */
 ?>
 <?php get_header(); ?>

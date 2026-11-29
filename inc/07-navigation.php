@@ -1,6 +1,6 @@
 <?php
 /**
- * Menüs: Ratgeber ausblenden, Tabs als Unterpunkte, Anker-Links.
+ * Menus: hide the guide, tabs as sub-items, anchor links.
  */
 
 if (!defined('ABSPATH')) {
@@ -8,8 +8,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Hauptmenü und Footer-Menü: Ohne Beiträge verschwinden Menüpunkte, die zur
- * Ratgeber-Seite oder zum Ratgeber-Abschnitt führen (samt ihren Unterpunkten).
+ * Main and footer menu: without posts, menu items leading to the guide page or
+ * the guide section disappear (including their sub-items).
  */
 function wildtierhilfe_menu_ohne_ratgeber($items)
 {
@@ -34,13 +34,13 @@ function wildtierhilfe_menu_ohne_ratgeber($items)
 
 	return array_values($items);
 }
-add_filter('wp_nav_menu_objects', 'wildtierhilfe_menu_ohne_ratgeber', 5); // vor dem Ergänzen der Tab-Unterpunkte
+add_filter('wp_nav_menu_objects', 'wildtierhilfe_menu_ohne_ratgeber', 5); // before the tab sub-items are added
 
 /**
- * Hauptmenü: Verweist ein Menüpunkt auf einen Abschnitt mit Tabs (z. B. "Tiere"
- * mit den Tierarten, "Helfen" mit Ehrenamt und Spende), bekommt er jeden Tab als
- * Unterpunkt. Neue Tabs erscheinen so automatisch im Menü. Hat der Menüpunkt
- * schon eigene Unterpunkte, bleibt er unverändert.
+ * Main menu: if a menu item points to a section with tabs (e.g. "Tiere" with
+ * the animals, "Helfen" with volunteering and donations), it gets each tab as a
+ * sub-item. New tabs thus appear in the menu automatically. If the menu item
+ * already has sub-items of its own, it stays unchanged.
  */
 function wildtierhilfe_menu_tab_unterpunkte($items, $args)
 {
@@ -68,7 +68,7 @@ function wildtierhilfe_menu_tab_unterpunkte($items, $args)
 		$item->classes[] = 'menu-item-has-children';
 
 		foreach ($tabs as $index => $tab) {
-			// Ausgedachte, eindeutige ID: Diese Unterpunkte stehen nicht in der Datenbank
+			// Made-up, unique ID: these sub-items aren't stored in the database
 			$id = 'tab-' . $item->db_id . '-' . ($index + 1);
 
 			$result[] = (object) [
@@ -95,9 +95,9 @@ function wildtierhilfe_menu_tab_unterpunkte($items, $args)
 add_filter('wp_nav_menu_objects', 'wildtierhilfe_menu_tab_unterpunkte', 10, 2);
 
 /**
- * Anker-Links im Menü (z. B. "#mission") funktionieren auch auf Unterseiten:
- * Sie werden zu "<Startseiten-URL>/#mission". Ein reines "#" (Platzhalter für
- * Menüpunkte mit Untermenü) bleibt unverändert.
+ * Anchor links in the menu (e.g. "#mission") also work on subpages: they become
+ * "<front page URL>/#mission". A plain "#" (placeholder for menu items with a
+ * submenu) stays unchanged.
  */
 function wildtierhilfe_menu_anker_links($atts)
 {
@@ -112,8 +112,8 @@ function wildtierhilfe_menu_anker_links($atts)
 add_filter('nav_menu_link_attributes', 'wildtierhilfe_menu_anker_links');
 
 /**
- * Menüpunkte, die auf einen Abschnitt zeigen, springen zu ihm auf der
- * Startseite statt die Einzelansicht zu öffnen.
+ * Menu items pointing to a section jump to it on the front page instead of
+ * opening the single view.
  */
 function wildtierhilfe_menu_abschnitt_links($atts, $item)
 {

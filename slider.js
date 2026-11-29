@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		return;
 	}
 
-	var INTERVAL = 6000; // ms pro Bild
+	var INTERVAL = 6000; // ms per image
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var current = 0;
 	var timer = null;
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// Automatischer Wechsel – nicht bei "Bewegung reduzieren" im Betriebssystem.
+	// Automatic rotation – not with "reduce motion" enabled in the operating system.
 	function start() {
 		stop();
 		if (!reduceMotion) {
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		clearInterval(timer);
 	}
 
-	// Nach manuellem Wechsel startet der Timer neu, damit das Bild nicht sofort weiterspringt.
+	// After a manual change the timer restarts, so the image doesn't advance right away.
 	function go(index) {
 		show(index);
 		start();
@@ -62,13 +62,13 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
-	// Pause, solange die Maus über dem Slider ist oder ein Button den Fokus hat.
+	// Pause while the mouse is over the slider or a button has focus.
 	hero.addEventListener('mouseenter', stop);
 	hero.addEventListener('mouseleave', start);
 	hero.addEventListener('focusin', stop);
 	hero.addEventListener('focusout', start);
 
-	// Wischen auf dem Smartphone (dort sind die Pfeile ausgeblendet).
+	// Swiping on phones (the arrows are hidden there).
 	var touchStartX = null;
 
 	hero.addEventListener('touchstart', function (event) {
