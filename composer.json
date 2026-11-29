@@ -1,0 +1,25 @@
+{
+    "name": "wildtierhilfe/theme",
+    "description": "WordPress theme of Wildtierhilfe Köln e.V.",
+    "type": "wordpress-theme",
+    "license": "proprietary",
+    "require-dev": {
+        "brain/monkey": "^2.6",
+        "phpunit/phpunit": "^9.6",
+        "symfony/polyfill-php80": "^1.31"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Wildtierhilfe\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
