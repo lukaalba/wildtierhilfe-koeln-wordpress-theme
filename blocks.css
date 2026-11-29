@@ -348,7 +348,7 @@
    via a mask, so it changes color like the text (green, white in the active
    tab); only the icon's shape (non-transparent pixels) is visible. */
 .tabs__icon {
-	--icon-size: 1.75em;
+	--icon-size: 2.5em;
 	flex: none;
 	width: var(--icon-size);
 	height: var(--icon-size);
