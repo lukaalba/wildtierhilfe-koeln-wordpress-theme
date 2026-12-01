@@ -8,6 +8,18 @@ For publishing a new version:
 
 Tests, Composer files and the GitHub workflow are excluded from the zip via `.gitattributes`.
 
+## Setup of a new installation
+
+The theme expects the following WordPress settings. They are not set automatically, so set them by hand after activating the theme:
+
+1. **Settings → Reading** (Einstellungen → Lesen):
+   - "Your homepage displays" (Deine Homepage zeigt): **A static page** (Eine statische Seite)
+   - Homepage: the page **Startseite**
+   - Posts page (Beitragsseite): the page **Ratgeber**
+
+   Without "A static page", WordPress treats `/ratgeber/` as a regular page (`page.php` instead of `home.php`) and the guide shows no posts, even though the editor still labels the page as "Beitragsseite".
+2. **Settings → Permalinks** (Einstellungen → Permalinks): custom structure `/ratgeber/%postname%/`, so posts are reachable at `/ratgeber/<slug>/`.
+
 ## Tests
 
 Unit tests use [PHPUnit](https://phpunit.de/) and [Brain Monkey](https://giacomogabriele.github.io/brain-monkey/), which mocks the WordPress functions, so no WordPress installation or database is needed.
