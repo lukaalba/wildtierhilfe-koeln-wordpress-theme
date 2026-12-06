@@ -200,6 +200,32 @@ class AktuellesTest extends TestCase
 		$this->assertSame('', wildtierhilfe_render_aktuelles(['anzahl' => 3]));
 	}
 
+	/**
+	 * @return array<string, array{int, string}>
+	 */
+	public static function entriesCount(): array
+	{
+		return [
+			'one entry'    => [1, 'aktuelles-uebersicht--1'],
+			'two entries'  => [2, 'aktuelles-uebersicht--2'],
+			'four entries' => [4, 'aktuelles-uebersicht--3'],
+		];
+	}
+
+	#[\PHPUnit\Framework\Attributes\DataProvider('entriesCount')]
+	public function test_overview_class_reflects_number_of_entries(int $anzahl, string $klasse): void
+	{
+		$this->felder('ankuendigung');
+		Functions\stubEscapeFunctions();
+		Functions\stubTranslationFunctions();
+		Functions\when('get_posts')->justReturn(array_fill(0, $anzahl, (object) ['ID' => 5]));
+		Functions\when('get_the_title')->justReturn('Titel');
+		Functions\when('get_permalink')->justReturn('https://example.org/aktuelles/titel/');
+		Functions\when('wildtierhilfe_kurztext')->justReturn('Text');
+
+		$this->assertStringContainsString('class="aktuelles-uebersicht ' . $klasse . '"', wildtierhilfe_render_aktuelles(['anzahl' => 4]));
+	}
+
 	public function test_section_with_news_block_is_news_section(): void
 	{
 		Functions\when('get_post_type')->justReturn('abschnitt');

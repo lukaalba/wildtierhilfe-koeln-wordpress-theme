@@ -300,7 +300,8 @@ function wildtierhilfe_render_aktuelles($attributes)
 		return '';
 	}
 
-	$html = '<div class="aktuelles-uebersicht">';
+	// With fewer than 3 entries the cards share the full width (blocks.css)
+	$html = sprintf('<div class="aktuelles-uebersicht aktuelles-uebersicht--%d">', min(count($meldungen), 3));
 	foreach ($meldungen as $meldung) {
 		$titel = get_the_title($meldung);
 

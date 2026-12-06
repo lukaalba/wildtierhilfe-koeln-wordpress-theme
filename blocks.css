@@ -273,7 +273,7 @@
 
 /* News overview (block "Aktuelles-Übersicht", inc/11-aktuelles.php): cards
    with badge, date, title and text, three side by side (tablets: two, phones:
-   stacked). Text clamped to 5 lines like the animal preview, below it the link
+   stacked); with only one or two entries they share the full width. Text clamped to 5 lines like the animal preview, below it the link
    to the entry's page. */
 .aktuelles-uebersicht {
 	display: grid;
@@ -290,6 +290,17 @@
 @media (min-width: 1024px) {
 	.aktuelles-uebersicht {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* Fewer than 3 entries: the cards share the full width evenly */
+@media (min-width: 640px) {
+	.aktuelles-uebersicht.aktuelles-uebersicht--1 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.aktuelles-uebersicht.aktuelles-uebersicht--2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
