@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
  * Types of news entries: meta value => label shown on the badge.
  */
 const WILDTIERHILFE_AKTUELLES_ARTEN = [
-	'ankuendigung'  => 'Ankündigung',
+	'ankuendigung'  => 'Veröffentlichung', // key kept from the former label "Ankündigung", so saved entries keep their type
 	'veranstaltung' => 'Veranstaltung',
 ];
 
