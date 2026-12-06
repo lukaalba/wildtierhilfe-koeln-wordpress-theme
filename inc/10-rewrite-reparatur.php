@@ -1,6 +1,6 @@
 <?php
 /**
- * Self-repair of the rewrite rules for animals and posts.
+ * Self-repair of the rewrite rules for animals, news and posts.
  */
 
 if (!defined('ABSPATH')) {
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 /**
  * Self-repair of URLs: WordPress stores its rewrite rules in the database. If,
  * for example, a plugin rebuilds them before the animal post type is
- * registered, the rules for "/tiere/…" (or "/ratgeber/…") are missing and these
+ * registered, the rules for "/tiere/…" (or "/aktuelles/…", "/ratgeber/…") are missing and these
  * pages end up as 404. If they are missing, they are regenerated here – at most
  * every 5 minutes, in case something keeps overwriting them.
  */
@@ -25,7 +25,7 @@ function wildtierhilfe_rewrite_reparatur()
 	$rules = get_option('rewrite_rules');
 	$keys  = is_array($rules) ? array_keys($rules) : [];
 
-	$praefixe = [$wp_rewrite->root . 'tiere/']; // animals
+	$praefixe = [$wp_rewrite->root . 'tiere/', $wp_rewrite->root . 'aktuelles/']; // animals, news
 	$front    = ltrim($wp_rewrite->front, '/'); // e.g. "ratgeber/" (posts)
 	if ($front !== '' && $front !== $wp_rewrite->root) {
 		$praefixe[] = $front;

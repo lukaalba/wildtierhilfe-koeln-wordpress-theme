@@ -20,7 +20,7 @@ class StartseiteTest extends TestCase
 	public function test_animal_with_featured_image_has_hero(): void
 	{
 		Functions\when('is_front_page')->justReturn(false);
-		Functions\expect('is_singular')->once()->with(['tierart', 'post'])->andReturn(true);
+		Functions\expect('is_singular')->once()->with(['tierart', 'post', 'aktuelles'])->andReturn(true);
 		Functions\when('has_post_thumbnail')->justReturn(true);
 
 		$this->assertContains('has-hero', wildtierhilfe_body_class([]));

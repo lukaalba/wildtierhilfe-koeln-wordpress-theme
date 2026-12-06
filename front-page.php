@@ -24,8 +24,8 @@
 	<?php $abschnitte = wildtierhilfe_abschnitte(); ?>
 	<?php while ($abschnitte->have_posts()) : $abschnitte->the_post(); ?>
 		<?php
-		// Hide the guide section as long as there are no posts
-		if (wildtierhilfe_ist_ratgeber_abschnitt(get_post()) && !wildtierhilfe_hat_beitraege()) {
+		// Hide the guide and news sections as long as they would be empty
+		if (wildtierhilfe_abschnitt_ausgeblendet(get_post())) {
 			continue;
 		}
 		?>

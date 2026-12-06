@@ -136,7 +136,8 @@
 	text-align: center;
 }
 
-.is-style-einleitung + .beitrags-uebersicht {
+.is-style-einleitung + .beitrags-uebersicht,
+.is-style-einleitung + .aktuelles-uebersicht {
 	margin-top: 3rem;
 }
 
@@ -268,6 +269,107 @@
 
 .tierart-vorschau__mehr a {
 	color: #245b38;
+}
+
+/* News overview (block "Aktuelles-Übersicht", inc/11-aktuelles.php): cards
+   with badge, date, title and text, three side by side (tablets: two, phones:
+   stacked). Text clamped to 5 lines like the animal preview, below it the link
+   to the entry's page. */
+.aktuelles-uebersicht {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem 2rem;
+}
+
+@media (min-width: 640px) {
+	.aktuelles-uebersicht {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.aktuelles-uebersicht {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.aktuelles-karte {
+	display: flex;
+	flex-direction: column;
+	padding: 1.5rem;
+	border-radius: 1.25rem;
+	background: #fff;
+	box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 4px 12px -2px rgb(0 0 0 / 0.06);
+}
+
+@media (min-width: 768px) {
+	.aktuelles-karte {
+		padding: 2rem;
+	}
+}
+
+.aktuelles-karte__meta {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+/* Badge "Ankündigung" / "Veranstaltung", also on the entry's page */
+.aktuelles-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.25rem 0.875rem;
+	border-radius: 999px;
+	background: #e8f5e0;
+	color: #245b38;
+	font-size: 1rem;
+	line-height: 1.75rem;
+	font-weight: 600;
+}
+
+.aktuelles-badge svg {
+	flex-shrink: 0;
+	width: 1.125em;
+	height: 1.125em;
+}
+
+.aktuelles-karte__datum {
+	font-size: 1rem;
+}
+
+.aktuelles-karte .aktuelles-karte__titel {
+	margin: 1.25rem 0 0.75rem;
+	font-size: 1.5rem;
+	line-height: 1.3;
+	font-weight: 700;
+	color: #245b38;
+}
+
+.aktuelles-karte .aktuelles-karte__text {
+	margin: 0;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 5;
+	line-clamp: 5;
+	overflow: hidden;
+}
+
+/* Link at the bottom of the card, so the links of all cards are on one line */
+.aktuelles-karte .aktuelles-karte__mehr {
+	margin: auto 0 0;
+	padding-top: 1rem;
+	font-weight: 600;
+}
+
+.aktuelles-karte__mehr a {
+	color: #245b38;
+}
+
+/* In the editor the cards don't link anywhere */
+.is-root-container .aktuelles-karte a {
+	pointer-events: none;
 }
 
 /* Tabs (tabs.js): several consecutive animal blocks or groups with style "Tab"

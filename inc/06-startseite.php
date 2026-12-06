@@ -8,12 +8,24 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Pages with a large image at the top (front page: carousel; animal and guide
- * post: featured image). The header then lies transparently on top of it.
+ * Pages with a large image at the top (front page: carousel; animal, guide
+ * post and news entry: featured image). The header then lies transparently on
+ * top of it.
  */
 function wildtierhilfe_has_hero()
 {
-	return is_front_page() || (is_singular(['tierart', 'post']) && has_post_thumbnail());
+	return is_front_page() || (is_singular(['tierart', 'post', 'aktuelles']) && has_post_thumbnail());
+}
+
+/**
+ * Front page sections that stay hidden while they would be empty: the guide
+ * without posts and the news section without news entries. Applies to the
+ * front page (front-page.php) and to menu items pointing to the section.
+ */
+function wildtierhilfe_abschnitt_ausgeblendet($post)
+{
+	return (wildtierhilfe_ist_ratgeber_abschnitt($post) && !wildtierhilfe_hat_beitraege())
+		|| (wildtierhilfe_ist_aktuelles_abschnitt($post) && !wildtierhilfe_hat_aktuelles());
 }
 
 /**
