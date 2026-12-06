@@ -8,25 +8,22 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Main and footer menu: without posts, menu items leading to the guide page or
- * the guide section disappear (including their sub-items).
+ * Main and footer menu: menu items leading to a hidden section disappear
+ * (including their sub-items): without posts the guide page and the guide
+ * section, without news entries the news section.
  */
 function wildtierhilfe_menu_ohne_ratgeber($items)
 {
-	if (wildtierhilfe_hat_beitraege()) {
-		return $items;
-	}
-
-	$ratgeber_seite = (int) get_option('page_for_posts');
+	$ratgeber_seite = wildtierhilfe_hat_beitraege() ? 0 : (int) get_option('page_for_posts');
 	$entfernt       = [];
 
 	foreach ($items as $key => $item) {
-		$ist_ratgeber = $item->type === 'post_type' && (
-			($item->object === 'page' && (int) $item->object_id === $ratgeber_seite && $ratgeber_seite)
-			|| ($item->object === 'abschnitt' && wildtierhilfe_ist_ratgeber_abschnitt((int) $item->object_id))
+		$ausblenden = $item->type === 'post_type' && (
+			($item->object === 'page' && $ratgeber_seite && (int) $item->object_id === $ratgeber_seite)
+			|| ($item->object === 'abschnitt' && wildtierhilfe_abschnitt_ausgeblendet((int) $item->object_id))
 		);
 
-		if ($ist_ratgeber || in_array((int) $item->menu_item_parent, $entfernt, true)) {
+		if ($ausblenden || in_array((int) $item->menu_item_parent, $entfernt, true)) {
 			$entfernt[] = (int) $item->db_id;
 			unset($items[$key]);
 		}

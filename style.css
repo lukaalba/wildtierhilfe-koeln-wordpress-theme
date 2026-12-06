@@ -1,7 +1,7 @@
 /*
 Theme Name: Wildtierhilfe Theme
 Description: Eigenes Theme für die Wildtierhilfe Köln und Umgebung e.V.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.0
 Requires PHP: 8.5
 Text Domain: wildtierhilfe
@@ -762,6 +762,7 @@ body.admin-bar .hero {
    with the post overview and with the ACF field "Inhaltsbreite: Volle Breite" */
 .entry__inner:has(.is-style-tierart),
 .entry__inner:has(.beitrags-uebersicht),
+.entry__inner:has(.aktuelles-uebersicht),
 .entry--breit .entry__inner {
 	max-width: 80rem;
 }
@@ -877,4 +878,21 @@ body.admin-bar {
 
 .site-footer__nav a:hover {
 	text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   Page of a news entry (single-aktuelles.php): badge and date above the text
+   ========================================================================== */
+.aktuelles-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem 1rem;
+	margin-bottom: 2rem;
+}
+
+.aktuelles-meta__datum {
+	font-size: 1.125rem;
 }

@@ -257,4 +257,48 @@
 			return null;
 		},
 	});
+
+	/**
+	 * Block "Aktuelles-Übersicht": the latest news entries (admin → Aktuelles)
+	 * as cards, number adjustable in the sidebar.
+	 * Output: inc/11-aktuelles.php (wildtierhilfe_render_aktuelles).
+	 */
+	wp.blocks.registerBlockType('wildtierhilfe/aktuelles', {
+		apiVersion: 3,
+		title: 'Aktuelles-Übersicht',
+		description: 'Die neuesten Meldungen als Karten mit Art, Datum, Textanfang und „Weiterlesen …“. Bearbeiten unter Aktuelles.',
+		category: 'widgets',
+		icon: 'megaphone',
+		supports: { html: false },
+		attributes: {
+			anzahl: { type: 'integer', default: 3 },
+		},
+		edit: function (props) {
+			return el('div', wp.blockEditor.useBlockProps(),
+				el(wp.blockEditor.InspectorControls, null,
+					el(wp.components.PanelBody, { title: 'Aktuelles' },
+						el(wp.components.RangeControl, {
+							label: 'Anzahl Meldungen',
+							min: 1,
+							max: 12,
+							value: props.attributes.anzahl,
+							onChange: function (value) {
+								props.setAttributes({ anzahl: value || 3 });
+							},
+						})
+					)
+				),
+				el(wp.serverSideRender, {
+					block: 'wildtierhilfe/aktuelles',
+					attributes: props.attributes,
+					EmptyResponsePlaceholder: function () {
+						return el('p', null, 'Aktuelles-Übersicht: noch keine veröffentlichten Meldungen.');
+					},
+				})
+			);
+		},
+		save: function () {
+			return null;
+		},
+	});
 })(window.wp);

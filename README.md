@@ -19,6 +19,7 @@ The theme expects the following WordPress settings. They are not set automatical
 
    Without "A static page", WordPress treats `/ratgeber/` as a regular page (`page.php` instead of `home.php`) and the guide shows no posts, even though the editor still labels the page as "Beitragsseite".
 2. **Settings → Permalinks** (Einstellungen → Permalinks): custom structure `/ratgeber/%postname%/`, so posts are reachable at `/ratgeber/<slug>/`.
+3. **News section** (optional): create a section under **Startseite → Abschnitt hinzufügen** titled "Aktuelles", with an "Einleitung" paragraph and the block **Aktuelles-Übersicht**. News entries are written under **Aktuelles** and get their own page at `/aktuelles/<slug>/`. The section and menu items pointing to it stay hidden while there are no published entries.
 
 ## Tests
 
